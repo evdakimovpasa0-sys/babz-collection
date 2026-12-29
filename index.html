@@ -20,6 +20,50 @@ const $ = id => document.getElementById(id);
 const COLS = ["Сигналы","Артефакты","Кристаллы","Организмы","Реликты будущего"];
 const ICONS = ["⌁","◈","✧","◉","⟡"];
 const RU = {COMMON:"ОБЫЧНЫЙ",UNCOMMON:"НЕОБЫЧНЫЙ",RARE:"РЕДКИЙ",EPIC:"ЭПИЧЕСКИЙ",LEGENDARY:"ЛЕГЕНДАРНЫЙ",SECRET:"СЕКРЕТНЫЙ"};
+// рисунки предметов: B объём, L светлые линии, D тёмные детали
+const P = d => `<path d="${d}" fill="B"/>`, K = d => `<path d="${d}" fill="D"/>`,
+  S = (d, w = 4) => `<path d="${d}" fill="none" stroke="L" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
+  C = (x, y, r, f = "B") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const ART = [
+ P("M14 34h72v46H14z")+C(34,57,14,"D")+S("M56 46h22M56 56h22M56 66h12M30 34L66 12"),
+ P("M44 46h12l8 40H36z")+S("M50 46L44 24 58 12M50 44L26 26M62 54l12-6",5)+C(58,12,4,"L"),
+ P("M40 30h20l8 50H32z")+K("M42 18h16v12H42z")+S("M20 14l18 8M80 14L62 22M18 90q16-8 32 0t32 0"),
+ P("M22 30Q50 100 78 30Z")+S("M50 60l18-40M62 12q14 2 18 16M58 4q28 2 32 30")+C(68,20,5,"L"),
+ P("M18 38h64v44H18z")+C(50,60,13,"D")+S("M50 38V20M70 22H30l10-9M30 22l10 9"),
+ C(50,50,30,"D")+S("M10 50q8-30 16 0t16 0 16 0 16 0 16 0",5)+`<circle cx="50" cy="50" r="38" fill="none" stroke="B" stroke-width="5"/>`,
+ C(50,50,34)+C(50,50,24,"D")+S("M48 26l6 18-12 12 10 20"),
+ C(34,32,20)+C(34,32,9,"D")+P("M45 42l40 40-8 8-9-9-7 7-7-7 6-6-22-24z"),
+ P("M20 18q30-14 60 0 2 50-30 70Q18 68 20 18z")+K("M30 40q10-8 18 2-9 8-18-2zM52 42q8-10 18-2-9 10-18 2zM38 66h24l-12 6z"),
+ C(50,52,36)+C(50,52,27,"D")+P("M50 30l8 24H42z")+S("M50 74l-7-20h14zM44 10h12"),
+ P("M26 16h48L54 50l20 34H26l20-34z")+S("M22 14h56M22 86h56")+C(50,70,7,"L")+S("M94 40a46 46 0 0 0-10-18M84 22v12h12"),
+ P("M14 74L10 26l22 20 18-32 18 32 22-20-4 48z")+S("M16 84h68",7)+C(50,56,7,"L")+C(30,62,4,"L")+C(70,62,4,"L"),
+ P("M36 82L26 48l22-32 24 40-12 28z")+S("M48 16l2 46-14 20M50 62l22-6"),
+ P("M14 84l6-34 14 34zM34 84l10-60 16 60zM60 84l14-44 12 44z")+S("M10 86h80M44 24l4 60"),
+ P("M62 12a40 40 0 1 0 22 62Q46 74 62 12z")+S("M30 40l8 14-6 14"),
+ P("M50 6l18 30-6 52H38l-6-52z")+S("M50 6v82M14 30q-6 12 0 24M86 30q6 12 0 24M24 36q-3 6 0 12M76 36q3 6 0 12"),
+ P("M62 6L22 56h22l-8 38 42-54H54z")+S("M62 6L44 56M14 24l10 6M84 72l8 6"),
+ P("M58 40a24 24 0 1 1-1 48 24 24 0 0 1 1-48z")+S("M42 46L8 10M52 40L32 8M38 62L6 42",6)+C(60,64,9,"L"),
+ P("M10 80q4-30 24-22 8-30 30-14 24-4 26 36z")+C(32,66,4,"L")+C(54,52,5,"L")+C(72,68,3,"L")+C(46,72,3,"L"),
+ P("M50 12q34 34 28 56a29 29 0 0 1-56 0q-6-22 28-56z")+S("M36 68q4 14 18 14")+C(50,56,6,"L"),
+ C(50,28,13)+P("M24 40h52q14 46-26 50-40-4-26-50z")+S("M50 40v48M26 48L8 38M74 48l18-10M26 68L8 78M74 68l18 10M44 16L34 6M56 16L66 6"),
+ P("M42 50h16l8 40H34z")+P("M10 52q4-42 40-42t40 42q-40 12-80 0z")+C(34,34,6,"D")+C(62,28,8,"D"),
+ P("M16 48q0-36 34-36t34 36q-34 10-68 0z")+S("M28 54q-8 14 0 30M42 58q10 16-2 34M58 58q-10 18 4 32M72 54q10 14 0 28")+C(36,30,5,"L"),
+ P("M4 50Q50 2 96 50 50 98 4 50z")+C(50,50,22,"D")+C(50,50,11,"L")+C(56,43,5,"#fff"),
+ P("M24 24h52v52H24z")+K("M38 38h24v24H38z")+S("M34 24V10M50 24V10M66 24v30M34 76v14M50 76v14M66 76v14M24 36H10M24 64H10M76 36h14M76 64l10 8"),
+ P("M30 18h40v70H30z")+K("M36 66h28v16H36z")+P("M40 8h20v10H40z")+S("M54 26L42 48h16L46 64"),
+ C(50,54,19)+C(50,54,8,"L")+S("M34 42L18 28M66 42l16-14M34 68L20 82M66 68l14 14")+S("M6 26h24M70 26h24",6),
+ C(50,44,34)+C(50,44,22,"D")+C(58,36,7,"L")+S("M26 74l-8 16h64l-8-16",6),
+ P("M50 8l36 20-36 20-36-20z")+P("M14 28l36 20v44L14 72z")+K("M86 28L50 48v44l36-20z")+S("M50 48v44M8 92q42 10 84 0"),
+ C(50,50,40,"D")+`<circle cx="50" cy="50" r="40" fill="none" stroke="B" stroke-width="5"/>`+S("M36 38q2-18 18-16t10 18q-14 6-14 20",8)+C(50,76,6,"L")
+];
+const HUE = {COMMON:["#e8edf5","#5b6475"],UNCOMMON:["#b9ffd2","#17804a"],RARE:["#bfe0ff","#1f5fc4"],EPIC:["#e4ccff","#6a2fc0"],LEGENDARY:["#fff1b8","#c07a00"],SECRET:["#ffc2d8","#c01860"]};
+document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute"><defs>' +
+  Object.entries(HUE).map(([k, [a, b]]) => `<radialGradient id="g${k}" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join("") + "</defs></svg>");
+function art(it, size, have = true) {
+  const [light] = HUE[it.rarity] || HUE.COMMON;
+  const body = (ART[it.id - 1] || C(50, 50, 30)).replace(/"B"/g, `"url(#g${it.rarity})"`).replace(/"L"/g, `"${light}"`).replace(/"D"/g, '"#10121a"');
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" style="display:block;margin:0 auto 8px;filter:${have ? `drop-shadow(0 0 9px ${light}88)` : "brightness(.22)"}">${body}</svg>`;
+}
 let data = null, busy = false, open = null, left = null;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const ownedSet = d => new Set((d.owned || []).map(x => Number(x?.item_id ?? x)));
@@ -33,8 +77,8 @@ async function api(action) {
   return j;
 }
 
-const card = (it, have) => `<article class="item"${have ? "" : ' style="opacity:.4"'}>
-  <div class="symbol">${have ? ICONS[(it.collection_id - 1) % 5] : "?"}</div>
+const card = (it, have) => `<article class="item" style="text-align:center${have ? "" : ";opacity:.6"}">
+  ${art(it, 72, have)}
   <b>${have ? esc(it.name) : "Не найдено"}</b><small class="${esc(it.rarity)}">${RU[it.rarity] || esc(it.rarity)}</small></article>`;
 
 function render() {
@@ -90,7 +134,7 @@ async function explore() {
     const dup = r.duplicate ?? before.has(Number(it.id));
     const gained = r.fragments_awarded ?? 0;
     if (r.remaining != null) setLeft(r.remaining);
-    $("resultSymbol").textContent = ICONS[((it.collection_id || 1) - 1) % 5];
+    $("resultSymbol").innerHTML = art(it, 130);
     $("resultRarity").textContent = RU[it.rarity] || it.rarity || "";
     $("resultRarity").className = "rarity " + (it.rarity || "");
     $("resultName").textContent = it.name || "Неизвестный объект";
