@@ -63,20 +63,33 @@ function render() {
   $("exploreBtn").textContent = busy ? "ИССЛЕДУЕМ…" : "ЗАГРУЗИТЬ АРХИВ";
 }
 
+// ищем в ответе объект с предметом, даже если сервер его во что-то завернул
+function find(o) {
+  if (typeof o === "string") { try { o = JSON.parse(o); } catch (_) { return null; } }
+  if (!o || typeof o !== "object") return null;
+  if (o.item && typeof o.item === "object") return o;
+  for (const v of Object.values(o)) { const f = find(v); if (f) return f; }
+  return null;
+}
+
+// остаток исследований помним до конца московских суток
+const day = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+function setLeft(n) { left = n; try { localStorage.setItem("babz_left", JSON.stringify({day: day(), n})); } catch (_) {} }
+try { const v = JSON.parse(localStorage.getItem("babz_left")); if (v?.day === day()) left = v.n; } catch (_) {}
+
 async function explore() {
   if (busy || !data) return;          // защита от двойного нажатия
   busy = true; status(""); $("result").classList.remove("show"); render();
   try {
-    const before = ownedSet(data), oldFrag = data.player?.fragments || 0;
-    const r = await api("explore");
-    const raw = r.item && typeof r.item === "object" ? r.item : r;
+    const before = ownedSet(data);
+    const answer = await api("explore");
+    const r = find(answer);
+    if (!r) { data = await api("load"); throw Error("Неожиданный ответ сервера: " + JSON.stringify(answer).slice(0, 300)); }
     data = await api("load");
-    const id = raw.item_id ?? (raw === r.item ? raw.id : r.id);
-    const it = data.items.find(x => Number(x.id) === Number(id)) ||
-      data.items.find(x => x.name === (raw.name ?? raw.item_name)) || raw;
-    const dup = r.duplicate ?? r.is_duplicate ?? before.has(Number(it.id));
-    const gained = (data.player?.fragments || 0) - oldFrag;
-    left = r.remaining ?? r.remaining_explorations ?? r.explorations_left ?? (r.used_today != null ? 5 - r.used_today : left);
+    const it = r.item;
+    const dup = r.duplicate ?? before.has(Number(it.id));
+    const gained = r.fragments_awarded ?? 0;
+    if (r.remaining != null) setLeft(r.remaining);
     $("resultSymbol").textContent = ICONS[((it.collection_id || 1) - 1) % 5];
     $("resultRarity").textContent = RU[it.rarity] || it.rarity || "";
     $("resultRarity").className = "rarity " + (it.rarity || "");
@@ -85,8 +98,9 @@ async function explore() {
     $("result").classList.add("show");
     tg.HapticFeedback?.notificationOccurred("success");
   } catch (e) {
-    status(e.message);
-    if (/лимит|все 5|исчерп|использован/i.test(e.message)) left = 0;
+    const limit = /DAILY_LIMIT|лимит|все 5|исчерп/i.test(e.message);
+    status(limit ? "На сегодня исследования закончились." : e.message);
+    if (limit) setLeft(0);
     try { data = await api("load"); } catch (_) {}
   }
   busy = false; render();
