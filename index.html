@@ -104,13 +104,7 @@ async function api(action) {
 
 async function startGame() {
   Telegram.WebApp.ready();
- alert(
-  "Telegram object: " + typeof Telegram +
-  "\nWebApp: " + typeof Telegram.WebApp +
-  "\ninitData length: " +
-  (Telegram.WebApp.initData ? Telegram.WebApp.initData.length : 0) +
-  "\nPlatform: " + Telegram.WebApp.platform
-);
+ 
  
 
   const result = await api("load");
