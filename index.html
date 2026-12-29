@@ -82,5 +82,43 @@ button.onclick=()=>{
  "Подключение к архиву готовится...";
 };
 </script>
+ <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script>
+const API_URL = "https://xrhupsqupuwjramwmkac.supabase.co/rest/v1/";
+
+async function api(action) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      initData: Telegram.WebApp.initData,
+      action: action
+    })
+  });
+
+  return await response.json();
+}
+
+async function startGame() {
+  Telegram.WebApp.ready();
+
+  const result = await api("load");
+
+  if (result.error) {
+    console.error(result.error);
+    alert(result.error);
+    return;
+  }
+
+  console.log("Игрок:", result.player);
+  console.log("Предметы:", result.items);
+  console.log("Коллекция:", result.owned);
+}
+
+startGame();
+</script>
 </body>
 </html>
