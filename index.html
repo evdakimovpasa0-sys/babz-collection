@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<title>babz. COLLECTION</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090a0d;color:#f4f5f7;font-family:Arial,sans-serif}
+main{max-width:500px;margin:auto;padding:24px 18px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900}
+.logo span{color:#d9ff57}
+.tag{font-size:10px;letter-spacing:3px;color:#888}
+.profile{font-size:12px;color:#aaa}
+h1{font-size:35px;line-height:1.1;margin-top:45px}
+p{color:#9298a4;font-size:14px;line-height:1.5}
+.panel{margin-top:30px;padding:25px 18px;border:1px solid #30343e;border-radius:20px;background:linear-gradient(145deg,#1b2029,#111318)}
+.center{text-align:center}
+.orb{margin:30px auto;width:100px;height:100px;border-radius:30px;background:linear-gradient(145deg,#414b5a,#171b22);display:grid;place-items:center;font-size:48px;box-shadow:0 0 40px #d9ff5720}
+button{width:100%;padding:17px;border:0;border-radius:12px;background:#d9ff57;color:#111;font-weight:bold;font-size:14px;margin-top:20px}
+button:disabled{opacity:.4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.stat{padding:14px;background:#15181e;border:1px solid #292d35;border-radius:13px}
+.stat b{display:block;font-size:20px}
+.stat small{color:#888;font-size:10px}
+.section{margin-top:35px}
+.item{padding:15px;margin-top:9px;border:1px solid #292d35;background:#15181e;border-radius:12px}
+.muted{color:#888;font-size:12px}
+#message{margin-top:15px;color:#d9ff57;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="logo">babz<span>.</span></div><div class="tag">COLLECTION</div></div>
+<div class="profile" id="name">ИССЛЕДОВАТЕЛЬ</div>
+</header>
+
+<h1>Всё скрывает<br>что-то.</h1>
+<p>Исследуй неизвестное. Находи редкости. Собирай свою коллекцию.</p>
+
+<section class="panel center">
+<div class="tag">UNKNOWN ARCHIVE / 001</div>
+<div class="orb">⌁</div>
+<b>Неизвестный сигнал</b>
+<p>Что скрывается за ним?</p>
+<button id="explore">ЗАГРУЗИТЬ АРХИВ</button>
+<div id="message"></div>
+</section>
+
+<section class="stats">
+<div class="stat"><b id="level">1</b><small>УРОВЕНЬ</small></div>
+<div class="stat"><b id="xp">0</b><small>ОПЫТ XP</small></div>
+<div class="stat"><b id="fragments">0</b><small>ФРАГМЕНТЫ</small></div>
+</section>
+
+<section class="section">
+<h3>Архив находок</h3>
+<div id="items" class="muted">Пока ничего не найдено.</div>
+</section>
+
+<section class="section">
+<h3>Коллекции</h3>
+<div id="collections">
+<div class="item">⌁ Сигналы</div>
+<div class="item">◈ Артефакты</div>
+<div class="item">✧ Кристаллы</div>
+<div class="item">◉ Организмы</div>
+<div class="item">⟡ Реликты будущего</div>
+</div>
+</section>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+const button=document.getElementById("explore");
+button.onclick=()=>{
+ document.getElementById("message").textContent=
+ "Подключение к архиву готовится...";
+};
+</script>
+</body>
+</html>
