@@ -221,8 +221,8 @@ function render() {
 
   const coins = Number(p.coins || 0);
   $("remainingText").textContent = "Стоимость исследования: 100 Coins";
-  $("exploreBtn").disabled = busy || coins < 100 || !selectedCollection;
-  $("exploreBtn").textContent = busy ? "ИССЛЕДУЕМ…" : coins < 100 ? "НЕДОСТАТОЧНО COINS" : !selectedCollection ? "ВЫБРАТЬ КОЛЛЕКЦИЮ" : "ИССЛЕДОВАТЬ КОЛЛЕКЦИЮ";
+  $("exploreBtn").disabled = busy || coins < 100 || !selected;
+  $("exploreBtn").textContent = busy ? "ИССЛЕДУЕМ…" : coins < 100 ? "НЕДОСТАТОЧНО COINS" : !selected ? "ВЫБРАТЬ КОЛЛЕКЦИЮ" : "ИССЛЕДОВАТЬ КОЛЛЕКЦИЮ";
 
   const claimed = isBonusClaimed(p);
   $("bonusBtn").disabled = claimed || actionBusy;
