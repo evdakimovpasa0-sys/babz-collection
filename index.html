@@ -3,18 +3,101 @@
 <style>
 :root{color-scheme:dark;--bg:#090a0d;--panel:#121419;--line:#282c35;--muted:#858b98;--white:#f4f5f7;--accent:#d9ff57}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#252a35 0%,var(--bg) 55%);color:var(--white);font-family:Inter,system-ui,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}.app{max-width:520px;margin:auto;padding:20px 16px 38px}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 0 24px}.brand{font-weight:900;letter-spacing:-1.5px;font-size:24px}.brand span{color:var(--accent)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:3px}.profile-pill{border:1px solid var(--line);background:#111319;border-radius:999px;padding:9px 12px;font-size:12px;color:#c9ccd3}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--muted);text-transform:uppercase}h1{font-size:32px;line-height:1.05;letter-spacing:-1.6px;margin:9px 0 8px}.sub{color:#9ba1ad;font-size:13px;line-height:1.5;margin:0}.hero{border:1px solid #30343e;border-radius:22px;padding:20px;background:linear-gradient(135deg,#1a1e27,#101217 70%);margin:20px 0 14px}.orb{width:94px;height:94px;border-radius:28px;margin:22px auto 18px;display:grid;place-items:center;background:linear-gradient(145deg,#333b48,#14171d);border:1px solid #555d6a;box-shadow:0 0 45px #d9ff5718,inset 0 1px #ffffff20;transform:rotate(-8deg)}.orb span{font-size:43px;transform:rotate(8deg)}.center{text-align:center}.daily{display:flex;justify-content:center;gap:6px;margin:15px 0 18px}.pip{width:24px;height:5px;border-radius:9px;background:#343944}.pip.used{background:var(--accent)}.primary{width:100%;border:0;border-radius:13px;background:var(--accent);color:#11140a;font-weight:850;padding:15px 18px}.primary:disabled{opacity:.45;cursor:default}.small-note{font-size:11px;color:var(--muted);margin-top:10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 14px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:19px;margin-bottom:3px}.stat span{font-size:10px;color:var(--muted);letter-spacing:.5px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:11px}.collection-list{display:grid;gap:9px}.collection{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:15px}.collection-icon{width:42px;height:42px;border-radius:12px;background:#20242d;display:grid;place-items:center;font-size:20px}.collection-info{flex:1;min-width:0}.collection-info b{display:block;font-size:13px}.collection-info small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.bar{height:4px;background:#2a2e37;border-radius:5px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}.items{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.item{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;min-height:112px}.item-meta{font-size:10px;color:var(--muted);margin:7px 0}.sell-btn,.secondary{border:1px solid #424956;background:#202630;color:var(--white);border-radius:9px;padding:8px 10px;font-size:10px;font-weight:800}.sell-btn{width:100%;margin-top:8px}.bonus-panel,.settings-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.bonus-panel b{display:block;font-size:12px}.bonus-panel small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.settings-panel{font-size:11px;color:#c9ccd3}.settings-panel label{display:flex;align-items:center;gap:9px}.settings-panel input{accent-color:var(--accent)}.item .symbol{font-size:25px;margin-bottom:12px}.item b{font-size:12px;display:block}.item small{font-size:9px;color:var(--muted);letter-spacing:1px}.empty{padding:22px;border:1px dashed #343944;border-radius:14px;color:var(--muted);font-size:12px;text-align:center;line-height:1.5}.result{display:none;margin-top:14px;border:1px solid #3b414c;background:#171b22;border-radius:16px;padding:16px;text-align:center}.result.show{display:block}.result .symbol{font-size:42px;margin-bottom:8px}.result h3{margin:5px 0;font-size:18px}.result p{color:#a3a9b4;font-size:12px;margin:6px 0 0}.rarity{font-size:10px;letter-spacing:2px;font-weight:800}.COMMON{color:#aeb5c1}.UNCOMMON{color:#7ee2a2}.RARE{color:#72b7ff}.EPIC{color:#bd91ff}.LEGENDARY{color:#ffd66e}.SECRET{color:#ff6b9a}.bottom{margin-top:26px;text-align:center;color:#606672;font-size:10px;letter-spacing:1.3px}.status{display:none;margin:12px 0;padding:11px 12px;border:1px solid #4a3b27;background:#211b13;color:#f2c879;border-radius:11px;font-size:12px;line-height:1.4}.status.show{display:block}
 @media(max-width:390px){.stats{grid-template-columns:repeat(2,1fr)}.bonus-panel{align-items:flex-start;flex-direction:column}.bonus-panel button{width:100%}}
+
+/* babz. interface refresh */
+body{padding-bottom:92px}
+.app{padding:18px 16px 24px}
+.top{margin-bottom:20px}
+.hero{position:relative;overflow:hidden;padding:22px 16px 18px}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#d9ff570c;filter:blur(35px);left:50%;top:70px;transform:translateX(-50%);pointer-events:none}
+.orb{position:relative;width:108px;height:108px;border-radius:32px;margin:20px auto 18px;animation:orbFloat 4s ease-in-out infinite}
+@keyframes orbFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-7px) rotate(-3deg)}}
+.page{display:none;animation:pageIn .22s ease}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.page-title{font-size:25px;letter-spacing:-1px;margin:4px 0 5px}
+.page-sub{font-size:12px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.reel-wrap{display:none;margin:17px 0 12px}
+.reel-wrap.show{display:block}
+.reel-label{font-size:9px;letter-spacing:2px;color:var(--muted);text-align:center;margin-bottom:10px}
+.reel-window{height:124px;position:relative;overflow:hidden;border:1px solid #343a45;border-radius:15px;background:#090b0f}
+.reel-window:before,.reel-window:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:42px;pointer-events:none}
+.reel-window:before{left:0;background:linear-gradient(90deg,#090b0f,transparent)}
+.reel-window:after{right:0;background:linear-gradient(270deg,#090b0f,transparent)}
+.reel-pointer{position:absolute;z-index:3;left:50%;top:0;bottom:0;width:2px;background:var(--accent);box-shadow:0 0 12px #d9ff57aa}
+.reel-pointer:before{content:"";position:absolute;top:0;left:-5px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--accent)}
+.reel-track{height:100%;display:flex;align-items:center;gap:8px;padding:0 10px;transform:translateX(0);transition:transform 5.2s cubic-bezier(.08,.72,.08,1);will-change:transform}
+.reel-card{width:88px;height:94px;flex:0 0 88px;border:1px solid #343a45;border-radius:11px;background:#171b22;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px}
+.reel-card svg{width:48px;height:48px;margin:0 auto 2px!important}
+.reel-card small{font-size:8px;letter-spacing:.6px}
+.reel-card.winner{border-color:var(--accent);box-shadow:0 0 18px #d9ff5730}
+.reel-hint{text-align:center;color:var(--muted);font-size:10px;margin-top:8px}
+.primary{position:relative;z-index:1}
+.result{position:relative;z-index:1}
+.result.show{animation:resultPop .35s ease}
+@keyframes resultPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.stats{grid-template-columns:repeat(2,1fr)}
+.stat{padding:13px 14px}
+.stat b{font-size:21px}
+.stat span{letter-spacing:1px}
+.bonus-panel,.settings-panel{margin-top:12px}
+.items{padding-bottom:5px}
+.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#0b0d12ed;border-top:1px solid #252a33;backdrop-filter:blur(18px);display:flex;justify-content:center}
+.nav-inner{width:min(520px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.nav-btn{border:0;background:transparent;color:#777f8d;border-radius:12px;padding:8px 3px 6px;display:flex;align-items:center;justify-content:center;gap:4px;flex-direction:column;font-size:9px;font-weight:750;letter-spacing:.2px}
+.nav-btn .nav-icon{font-size:19px;line-height:1}
+.nav-btn.active{color:var(--accent);background:#d9ff570d}
+.profile-card{background:linear-gradient(145deg,#1b2029,#111319);border:1px solid #303641;border-radius:18px;padding:18px;margin:15px 0}
+.profile-level{font-size:34px;font-weight:900;letter-spacing:-1.5px}
+.profile-xpbar{height:7px;background:#2a303a;border-radius:10px;overflow:hidden;margin:12px 0 7px}
+.profile-xpbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:10px}
+.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.profile-grid .stat{min-height:75px}
+.page .section-head{margin-top:18px}
+@media(min-width:520px){.bottom-nav{padding-bottom:12px}}
+@media(max-width:390px){.stats{grid-template-columns:repeat(2,1fr)}}
+
 </style></head><body><main class="app">
 <header class="top"><div><div class="brand">babz<span>.</span></div><div class="tag">COLLECTION</div></div><div class="profile-pill" id="playerName">Загрузка…</div></header>
+<section class="page active" id="page-home">
 <div class="eyebrow">UNKNOWN ARCHIVE / 001</div><h1>Всё скрывает<br>что-то.</h1><p class="sub">Исследуй неизвестное. Находи редкости. Собирай свою коллекцию.</p>
 <section class="hero"><div class="eyebrow center">ИССЛЕДОВАНИЕ</div><div class="orb"><span>⌁</span></div><div class="center"><div style="font-size:14px;font-weight:750">Неизвестный сигнал</div><div class="muted" style="margin-top:5px">Что скрывается за ним?</div><button class="primary" id="exploreBtn" disabled>ЗАГРУЗИТЬ АРХИВ…</button><div class="small-note" id="remainingText">Стоимость исследования: 100 Coins</div></div>
+<div class="reel-wrap" id="reelWrap"><div class="reel-label">ОБРАБОТКА НЕИЗВЕСТНОГО СИГНАЛА</div><div class="reel-window"><div class="reel-track" id="reelTrack"></div><div class="reel-pointer"></div></div><div class="reel-hint" id="reelHint">Определяем объект…</div></div>
 <div class="result" id="result"><div class="eyebrow">ОБНАРУЖЕН ОБЪЕКТ</div><div class="symbol" id="resultSymbol">✧</div><div class="rarity" id="resultRarity">COMMON</div><h3 id="resultName">Название предмета</h3><p id="resultText"></p></div></section>
 <div class="status" id="status"></div>
 <section class="stats"><div class="stat"><b id="coins">1000</b><span>COINS</span></div><div class="stat"><b id="level">1</b><span>УРОВЕНЬ</span></div><div class="stat"><b id="xp">0</b><span>ОПЫТ XP</span></div><div class="stat"><b id="fragments">0</b><span>ФРАГМЕНТЫ</span></div></section>
 <section class="bonus-panel"><div><b>Ежедневный бонус</b><small>Забирай 200 Coins каждый день</small></div><button id="bonusBtn" class="secondary">+200 COINS</button></section>
 <section class="settings-panel"><label><input type="checkbox" id="warnSell" checked> Предупреждать перед продажей редких предметов</label></section>
-<div class="section-head"><h2>Архив находок</h2><span class="muted" id="itemCount">0 предметов</span></div><div class="items" id="items"><div class="empty" style="grid-column:1/-1">Загружаем архив…</div></div>
-<div class="section-head"><h2>Коллекции</h2><span class="muted">5 категорий</span></div><div class="collection-list" id="collections"><div class="empty">Загружаем коллекции…</div></div>
-<div class="bottom">babz. COLLECTION · EVERYTHING HIDES SOMETHING.</div></main>
+</section>
+
+<section class="page" id="page-inventory">
+<div class="eyebrow">YOUR DISCOVERIES / 002</div><h2 class="page-title">Инвентарь</h2><p class="page-sub">Все объекты, которые удалось обнаружить.</p>
+<div class="section-head"><h2>Архив находок</h2><span class="muted" id="itemCount">0 предметов</span></div>
+<div class="items" id="items"><div class="empty" style="grid-column:1/-1">Загружаем архив…</div></div>
+</section>
+
+<section class="page" id="page-collections">
+<div class="eyebrow">COLLECTION INDEX / 003</div><h2 class="page-title">Коллекции</h2><p class="page-sub">Собирай серии предметов и открывай неизвестное.</p>
+<div class="section-head"><h2>Категории</h2><span class="muted">5 категорий</span></div>
+<div class="collection-list" id="collections"><div class="empty">Загружаем коллекции…</div></div>
+</section>
+
+<section class="page" id="page-profile">
+<div class="eyebrow">PLAYER DATA / 004</div><h2 class="page-title">Профиль</h2><p class="page-sub">Твой прогресс в babz. COLLECTION.</p>
+<div class="profile-card"><div class="eyebrow">ТЕКУЩИЙ УРОВЕНЬ</div><div class="profile-level">LVL <span id="profileLevel">1</span></div><div class="profile-xpbar"><i id="profileXpBar"></i></div><div class="muted" id="profileXpText">0 / 100 XP до следующего уровня</div></div>
+<div class="profile-grid"><div class="stat"><b id="profileCoins">0</b><span>COINS</span></div><div class="stat"><b id="profileXp">0</b><span>ОПЫТ XP</span></div><div class="stat"><b id="profileFragments">0</b><span>ФРАГМЕНТЫ</span></div><div class="stat"><b id="profileItems">0</b><span>НАЙДЕНО ПРЕДМЕТОВ</span></div></div>
+<div class="section-head"><h2>Настройки</h2></div>
+<section class="settings-panel"><label><input type="checkbox" id="warnSellProfile" checked> Предупреждать перед продажей редких предметов</label></section>
+</section>
+
+<div class="bottom">babz. COLLECTION · EVERYTHING HIDES SOMETHING.</div>
+</main>
+<nav class="bottom-nav" aria-label="Основная навигация"><div class="nav-inner">
+<button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
+<button class="nav-btn" data-page="inventory"><span class="nav-icon">▣</span>Инвентарь</button>
+<button class="nav-btn" data-page="collections"><span class="nav-icon">◈</span>Коллекции</button>
+<button class="nav-btn" data-page="profile"><span class="nav-icon">◉</span>Профиль</button>
+</div></nav>
 <script>
 (() => {
 const API_URL = "https://xrhupsqupuwjramwmkac.supabase.co/functions/v1/api";
@@ -130,6 +213,16 @@ function render() {
   $("bonusBtn").textContent = claimed ? "УЖЕ ПОЛУЧЕН" : actionBusy ? "ЗАГРУЗКА…" : "+200 COINS";
 
   $("warnSell").checked = p.warn_sell !== false;
+  $("warnSellProfile").checked = p.warn_sell !== false;
+  const level = Math.floor((p.xp || 0) / 100) + 1;
+  const levelXp = Number(p.xp || 0) % 100;
+  $("profileLevel").textContent = level;
+  $("profileXpBar").style.width = levelXp + "%";
+  $("profileXpText").textContent = levelXp + " / 100 XP до следующего уровня";
+  $("profileCoins").textContent = p.coins ?? 0;
+  $("profileXp").textContent = p.xp || 0;
+  $("profileFragments").textContent = p.fragments || 0;
+  $("profileItems").textContent = found.length;
 }
 
 // ищем в ответе объект с предметом, даже если сервер его во что-то завернул
@@ -148,6 +241,37 @@ function find(o) {
   if (o.item && typeof o.item === "object") return o;
   for (const v of Object.values(o)) { const f = find(v); if (f) return f; }
   return null;
+}
+
+function wait(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+async function spinRoulette(winner) {
+  const pool = (data?.items || []).filter(x => x && x.id);
+  if (!pool.length) return;
+  const track = $("reelTrack");
+  const wrap = $("reelWrap");
+  const result = $("result");
+  result.classList.remove("show");
+  wrap.classList.add("show");
+  $("reelHint").textContent = "Определяем объект…";
+
+  const winnerIndex = 25;
+  const sequence = Array.from({length: 34}, (_, i) =>
+    i === winnerIndex ? winner : pool[Math.floor(Math.random() * pool.length)]
+  );
+  track.style.transition = "none";
+  track.style.transform = "translateX(0)";
+  track.innerHTML = sequence.map((it, i) =>
+    `<div class="reel-card ${i === winnerIndex ? "winner" : ""}">${art(it, 48, true)}<small class="${esc(it.rarity)}">${esc(RU[it.rarity] || it.rarity || "")}</small></div>`
+  ).join("");
+  await wait(80);
+  const cardWidth = 88, gap = 8, windowWidth = track.parentElement.clientWidth;
+  const centerOffset = (windowWidth / 2) - (cardWidth / 2);
+  const target = winnerIndex * (cardWidth + gap) - centerOffset + 10;
+  track.style.transition = "transform 5.2s cubic-bezier(.08,.72,.08,1)";
+  track.style.transform = `translateX(${-target}px)`;
+  await wait(5450);
+  $("reelHint").textContent = "Объект обнаружен";
 }
 
 async function explore() {
@@ -155,6 +279,7 @@ async function explore() {
   busy = true;
   status("");
   $("result").classList.remove("show");
+  $("reelWrap").classList.remove("show");
   render();
 
   try {
@@ -172,6 +297,7 @@ async function explore() {
     const dup = r.duplicate ?? before.has(Number(it.id));
     const gained = r.fragments_awarded ?? 0;
 
+    await spinRoulette(it);
     $("resultSymbol").innerHTML = art(it, 130);
     $("resultRarity").textContent = RU[it.rarity] || it.rarity || "";
     $("resultRarity").className = "rarity " + (it.rarity || "");
@@ -271,6 +397,19 @@ $("items").addEventListener("click", e => {
   if (btn) sellItem(Number(btn.dataset.sell));
 });
 $("warnSell").addEventListener("change", e => saveWarningSetting(e.target.checked));
+$("warnSellProfile").addEventListener("change", e => {
+  $("warnSell").checked = e.target.checked;
+  saveWarningSetting(e.target.checked);
+});
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const page = btn.dataset.page;
+    document.querySelectorAll(".page").forEach(el => el.classList.toggle("active", el.id === "page-" + page));
+    document.querySelectorAll(".nav-btn").forEach(el => el.classList.toggle("active", el === btn));
+    window.scrollTo({top: 0, behavior: "smooth"});
+    tg?.HapticFeedback?.selectionChanged();
+  });
+});
 
 async function start() {
   tg?.ready(); tg?.expand();
