@@ -1,574 +1,100 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#090a0d"><title>babz. COLLECTION</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#070b12"><title>babz. UNKNOWN</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#090a0d;--panel:#121419;--line:#282c35;--muted:#858b98;--white:#f4f5f7;--accent:#d9ff57}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#252a35 0%,var(--bg) 55%);color:var(--white);font-family:Inter,system-ui,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}.app{max-width:520px;margin:auto;padding:20px 16px 38px}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 0 24px}.brand{font-weight:900;letter-spacing:-1.5px;font-size:24px}.brand span{color:var(--accent)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:3px}.profile-pill{border:1px solid var(--line);background:#111319;border-radius:999px;padding:9px 12px;font-size:12px;color:#c9ccd3}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--muted);text-transform:uppercase}h1{font-size:32px;line-height:1.05;letter-spacing:-1.6px;margin:9px 0 8px}.sub{color:#9ba1ad;font-size:13px;line-height:1.5;margin:0}.hero{border:1px solid #30343e;border-radius:22px;padding:20px;background:linear-gradient(135deg,#1a1e27,#101217 70%);margin:20px 0 14px}.orb{width:94px;height:94px;border-radius:28px;margin:22px auto 18px;display:grid;place-items:center;background:linear-gradient(145deg,#333b48,#14171d);border:1px solid #555d6a;box-shadow:0 0 45px #d9ff5718,inset 0 1px #ffffff20;transform:rotate(-8deg)}.orb span{font-size:43px;transform:rotate(8deg)}.center{text-align:center}.daily{display:flex;justify-content:center;gap:6px;margin:15px 0 18px}.pip{width:24px;height:5px;border-radius:9px;background:#343944}.pip.used{background:var(--accent)}.primary{width:100%;border:0;border-radius:13px;background:var(--accent);color:#11140a;font-weight:850;padding:15px 18px}.primary:disabled{opacity:.45;cursor:default}.small-note{font-size:11px;color:var(--muted);margin-top:10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 14px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:19px;margin-bottom:3px}.stat span{font-size:10px;color:var(--muted);letter-spacing:.5px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:11px}.collection-list{display:grid;gap:9px}.collection{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:15px}.collection-icon{width:42px;height:42px;border-radius:12px;background:#20242d;display:grid;place-items:center;font-size:20px}.collection-info{flex:1;min-width:0}.collection-info b{display:block;font-size:13px}.collection-info small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.collection.selected{border-color:#d9ff5780;background:linear-gradient(110deg,#d9ff5710,#121419 65%)}.collection-actions{display:flex;align-items:center;gap:7px}.choose-btn{border:1px solid #59633a;background:#202615;color:var(--accent);border-radius:9px;padding:8px 10px;font-size:9px;font-weight:850;white-space:nowrap}.choose-btn.chosen{background:var(--accent);color:#11140a;border-color:var(--accent)}.selected-collection{display:flex;align-items:center;gap:10px;text-align:left;margin:16px 0 2px;padding:11px 12px;border:1px solid #3c4530;border-radius:13px;background:#d9ff5709}.selected-collection .collection-icon{flex:0 0 38px;width:38px;height:38px}.selected-collection-info{flex:1;min-width:0}.selected-collection-info b{display:block;font-size:12px}.selected-collection-info small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.change-collection{border:1px solid #424956;background:#202630;color:#d9dce2;border-radius:9px;padding:8px;font-size:9px;font-weight:800;white-space:nowrap}.bar{height:4px;background:#2a2e37;border-radius:5px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}.items{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.item{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;min-height:112px}.item-meta{font-size:10px;color:var(--muted);margin:7px 0}.sell-btn,.secondary{border:1px solid #424956;background:#202630;color:var(--white);border-radius:9px;padding:8px 10px;font-size:10px;font-weight:800}.sell-btn{width:100%;margin-top:8px}.bonus-panel,.settings-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.bonus-panel b{display:block;font-size:12px}.bonus-panel small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.settings-panel{font-size:11px;color:#c9ccd3}.settings-panel label{display:flex;align-items:center;gap:9px}.settings-panel input{accent-color:var(--accent)}.item .symbol{font-size:25px;margin-bottom:12px}.item b{font-size:12px;display:block}.item small{font-size:9px;color:var(--muted);letter-spacing:1px}.empty{padding:22px;border:1px dashed #343944;border-radius:14px;color:var(--muted);font-size:12px;text-align:center;line-height:1.5}.result{display:none;margin-top:14px;border:1px solid #3b414c;background:#171b22;border-radius:16px;padding:16px;text-align:center}.result.show{display:block}.result .symbol{font-size:42px;margin-bottom:8px}.result h3{margin:5px 0;font-size:18px}.result p{color:#a3a9b4;font-size:12px;margin:6px 0 0}.rarity{font-size:10px;letter-spacing:2px;font-weight:800}.COMMON{color:#aeb5c1}.UNCOMMON{color:#7ee2a2}.RARE{color:#72b7ff}.EPIC{color:#bd91ff}.LEGENDARY{color:#ffd66e}.SECRET{color:#ff6b9a}.bottom{margin-top:26px;text-align:center;color:#606672;font-size:10px;letter-spacing:1.3px}.status{display:none;margin:12px 0;padding:11px 12px;border:1px solid #4a3b27;background:#211b13;color:#f2c879;border-radius:11px;font-size:12px;line-height:1.4}.status.show{display:block}
-@media(max-width:390px){.stats{grid-template-columns:repeat(2,1fr)}.bonus-panel{align-items:flex-start;flex-direction:column}.bonus-panel button{width:100%}}
-
-/* babz. interface refresh */
-body{padding-bottom:92px}
-.app{padding:18px 16px 24px}
-.top{margin-bottom:20px}
-.hero{position:relative;overflow:hidden;padding:22px 16px 18px}
-.hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#d9ff570c;filter:blur(35px);left:50%;top:70px;transform:translateX(-50%);pointer-events:none}
-.orb{position:relative;width:108px;height:108px;border-radius:32px;margin:20px auto 18px;animation:orbFloat 4s ease-in-out infinite}
-@keyframes orbFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-7px) rotate(-3deg)}}
-.page{display:none;animation:pageIn .22s ease}
-.page.active{display:block}
-@keyframes pageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.page-title{font-size:25px;letter-spacing:-1px;margin:4px 0 5px}
-.page-sub{font-size:12px;color:var(--muted);margin:0 0 18px;line-height:1.5}
-.reel-wrap{display:none;margin:17px 0 12px}
-.reel-wrap.show{display:block}
-.reel-label{font-size:9px;letter-spacing:2px;color:var(--muted);text-align:center;margin-bottom:10px}
-.reel-window{height:124px;position:relative;overflow:hidden;border:1px solid #343a45;border-radius:15px;background:#090b0f}
-.reel-window:before,.reel-window:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:42px;pointer-events:none}
-.reel-window:before{left:0;background:linear-gradient(90deg,#090b0f,transparent)}
-.reel-window:after{right:0;background:linear-gradient(270deg,#090b0f,transparent)}
-.reel-pointer{position:absolute;z-index:3;left:50%;top:0;bottom:0;width:2px;background:var(--accent);box-shadow:0 0 12px #d9ff57aa}
-.reel-pointer:before{content:"";position:absolute;top:0;left:-5px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--accent)}
-.reel-track{height:100%;display:flex;align-items:center;gap:8px;padding:0 10px;transform:translateX(0);transition:transform 5.2s cubic-bezier(.08,.72,.08,1);will-change:transform}
-.reel-card{width:88px;height:94px;flex:0 0 88px;border:1px solid #343a45;border-radius:11px;background:#171b22;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px}
-.reel-card svg{width:48px;height:48px;margin:0 auto 2px!important}
-.reel-card small{font-size:8px;letter-spacing:.6px}
-.reel-card.winner{border-color:var(--accent);box-shadow:0 0 18px #d9ff5730}
-.reel-hint{text-align:center;color:var(--muted);font-size:10px;margin-top:8px}
-.primary{position:relative;z-index:1}
-.result{position:relative;z-index:1}
-.result.show{animation:resultPop .35s ease}
-@keyframes resultPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
-.stats{grid-template-columns:repeat(2,1fr)}
-.stat{padding:13px 14px}
-.stat b{font-size:21px}
-.stat span{letter-spacing:1px}
-.bonus-panel,.settings-panel{margin-top:12px}
-.items{padding-bottom:5px}
-.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#0b0d12ed;border-top:1px solid #252a33;backdrop-filter:blur(18px);display:flex;justify-content:center}
-.nav-inner{width:min(520px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.nav-btn{border:0;background:transparent;color:#777f8d;border-radius:12px;padding:8px 3px 6px;display:flex;align-items:center;justify-content:center;gap:4px;flex-direction:column;font-size:9px;font-weight:750;letter-spacing:.2px}
-.nav-btn .nav-icon{font-size:19px;line-height:1}
-.nav-btn.active{color:var(--accent);background:#d9ff570d}
-.profile-card{background:linear-gradient(145deg,#1b2029,#111319);border:1px solid #303641;border-radius:18px;padding:18px;margin:15px 0}
-.profile-level{font-size:34px;font-weight:900;letter-spacing:-1.5px}
-.profile-xpbar{height:7px;background:#2a303a;border-radius:10px;overflow:hidden;margin:12px 0 7px}
-.profile-xpbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:10px}
-.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.profile-grid .stat{min-height:75px}
-.page .section-head{margin-top:18px}
-@media(min-width:520px){.bottom-nav{padding-bottom:12px}}
-@media(max-width:390px){.stats{grid-template-columns:repeat(2,1fr)}}
-
-
-/* babz. visual world / photographic collection cards */
-.collection{position:relative;overflow:hidden;min-height:104px;padding:0;gap:0;display:grid;grid-template-columns:112px minmax(0,1fr);background:#10141b}
-.collection-photo{position:relative;min-height:104px;background-size:cover;background-position:center}
-.collection-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a0d00,#10141b55)}
-.collection-info{padding:12px 10px 12px 12px}
-.collection-actions{padding:0 10px 12px 12px;grid-column:2;justify-content:space-between}
-.collection.selected{border-color:#d9ff5780}
-.expedition-art{height:168px;background-size:cover!important;background-position:center!important}
-.expedition-art:before{background:radial-gradient(circle,#d9ff5710,transparent 65%)}
-.expedition-glyph{display:none}
-.expedition-card{transition:transform .18s ease,border-color .18s ease}
-.expedition-card:active{transform:scale(.985)}
-.expedition-copy{background:linear-gradient(180deg,#12161e,#0d1016)}
-.photo-item{width:100%;height:104px;object-fit:cover;border-radius:10px;margin-bottom:9px;display:block;background:#202630}
-.item-photo-wrap{height:104px;margin:-12px -12px 10px;overflow:hidden;border-radius:14px 14px 9px 9px;background:linear-gradient(135deg,#26313e,#11151d)}
-.item-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.item-photo-fallback{height:104px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#35404e,#151a22 72%)}
-.expedition-detail-art{height:190px;margin:-20px -20px 16px;border-radius:22px 22px 0 0;background-size:cover;background-position:center;position:relative;overflow:hidden}
-.expedition-detail-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10141b 0%,#10141b20 75%)}
-.expedition-detail-kicker{position:relative;z-index:1;padding:16px;color:#fff;font-size:9px;letter-spacing:2px;text-shadow:0 2px 8px #000}
-.expedition-detail-title{font-size:25px;letter-spacing:-.8px;margin:4px 0 8px}
-.expedition-detail-desc{color:#aab2bf;font-size:12px;line-height:1.55}
-.expedition-detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
-.expedition-detail-meta div{padding:11px;border:1px solid #303946;background:#111720;border-radius:11px}
-.expedition-detail-meta b{display:block;font-size:15px}.expedition-detail-meta small{color:#8792a1;font-size:9px;letter-spacing:1px}
-.detail-actions{display:grid;gap:8px;margin-top:16px}
-.detail-actions button{width:100%;padding:14px;border-radius:12px;font-weight:850}
-.detail-start{border:0;background:var(--accent);color:#11140a}.detail-close{border:1px solid #3a424e;background:#202630;color:#d5d9e0}
-/* EXPEDITION STATION / integrated gameplay layer */
-.expedition-grid{display:grid;gap:12px}.expedition-card{position:relative;overflow:hidden;text-align:left;border:1px solid #303642;border-radius:18px;padding:0;background:#12161e;color:var(--white);width:100%}.expedition-art{height:116px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,#394454 0,#1b2430 32%,#10141b 75%)}.expedition-art:before,.expedition-art:after{content:"";position:absolute;border:1px solid #b8d2ff30;border-radius:50%;width:145px;height:145px;transform:rotateX(68deg)}.expedition-art:after{width:205px;height:205px}.expedition-glyph{font-size:48px;color:#d9ff57;text-shadow:0 0 25px #d9ff5790;z-index:1}.expedition-copy{padding:14px}.expedition-copy b{font-size:14px;display:block}.expedition-copy p{font-size:11px;line-height:1.45;color:#9da5b3;margin:6px 0 10px}.expedition-foot{display:flex;align-items:center;justify-content:space-between;font-size:9px;color:#aab1bd;letter-spacing:1px}.expedition-tag{color:var(--accent);font-weight:800}.station-kicker{display:flex;justify-content:space-between;align-items:center;color:#8f98a6;font-size:9px;letter-spacing:1.7px;margin:0 0 8px}.station-line{height:1px;background:linear-gradient(90deg,#d9ff5780,transparent);margin:14px 0}.scan-panel{margin:14px 0 0;padding:12px;border:1px solid #303946;border-radius:14px;background:#0d1118;text-align:left}.scan-panel-top{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.5px;color:#98a2b0}.scan-meter{height:5px;background:#252d39;border-radius:9px;overflow:hidden;margin-top:10px}.scan-meter i{display:block;width:34%;height:100%;background:var(--accent);box-shadow:0 0 12px #d9ff57;animation:scan 2.4s ease-in-out infinite alternate}@keyframes scan{from{width:18%}to{width:92%}}.modal{display:none;position:fixed;inset:0;z-index:50;background:#05070beF;backdrop-filter:blur(14px);padding:20px;align-items:center;justify-content:center}.modal.show{display:flex}.modal-box{width:min(440px,100%);border:1px solid #3b4655;border-radius:22px;background:linear-gradient(155deg,#1a202b,#0d1016 72%);padding:20px;box-shadow:0 25px 90px #000b}.game-eyebrow{text-align:center;color:#9da8b7;font-size:9px;letter-spacing:2px}.game-title{text-align:center;font-size:23px;letter-spacing:-.7px;margin:8px 0}.game-desc{text-align:center;color:#9da5b3;font-size:12px;line-height:1.5;margin:0 0 20px}.frequency{height:94px;position:relative;border:1px solid #384250;border-radius:13px;background:repeating-linear-gradient(90deg,#151b24 0 18px,#1b222d 18px 19px);overflow:hidden}.frequency:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#d9ff5710 50%,transparent 52%)}.target-zone{position:absolute;left:40%;width:20%;top:0;bottom:0;background:#d9ff5718;border-left:1px solid #d9ff57;border-right:1px solid #d9ff57}.signal-dot{position:absolute;left:0;top:50%;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 14px #d9ff57,0 0 28px #d9ff57;transform:translate(-50%,-50%)}.frequency-labels{display:flex;justify-content:space-between;color:#697483;font-size:9px;margin:7px 2px 15px}.game-readout{text-align:center;color:var(--accent);font-size:11px;letter-spacing:1.5px;margin:10px 0 15px;min-height:16px}.game-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.game-actions button{border-radius:11px;padding:13px 8px;font-size:11px;font-weight:850}.lock-btn{border:0;background:var(--accent);color:#10130a}.cancel-btn{border:1px solid #3a424e;background:#202630;color:#d5d9e0}.result-grade{display:inline-block;margin-top:10px;padding:6px 9px;border-radius:7px;background:#d9ff5715;color:var(--accent);font-size:9px;letter-spacing:1.2px;font-weight:850}.result-detail{margin-top:10px!important}.collection-progress-note{font-size:10px;color:#929baa;margin-top:5px}.nav-inner{grid-template-columns:repeat(5,1fr)}.nav-btn{font-size:8px}
-
-</style></head><body><main class="app">
-<header class="top"><div><div class="brand">babz<span>.</span></div><div class="tag">COLLECTION</div></div><div class="profile-pill" id="playerName">Загрузка…</div></header>
-<section class="page active" id="page-home">
-<div class="eyebrow">RESEARCH STATION / 001</div><h1>Сигнал найден.<br>Источник неизвестен.</h1><p class="sub">Выбирай направление экспедиции, синхронизируйся с сигналом и обнаруживай неизвестные объекты.</p>
-<section class="hero"><div class="station-kicker"><span>ВХОДЯЩИЙ СИГНАЛ</span><span id="signalState">НЕ СИНХРОНИЗИРОВАН</span></div><div class="eyebrow center">ИССЛЕДОВАТЕЛЬСКАЯ СТАНЦИЯ</div><div class="orb"><span>⌁</span></div><div class="center"><div style="font-size:14px;font-weight:750">Неизвестный сигнал</div><div class="muted" style="margin-top:5px">Сектор ожидает исследования</div><div class="scan-panel"><div class="scan-panel-top"><span>АНАЛИЗ ЧАСТОТЫ</span><span>LIVE / 01</span></div><div class="scan-meter"><i></i></div></div><div id="selectedCollectionBox" class="selected-collection"><div class="selected-collection-info"><b>Коллекция не выбрана</b><small>Выбери коллекцию перед исследованием</small></div><button class="change-collection" data-go-collections>ВЫБРАТЬ</button></div><div class="reel-wrap" id="reelWrap"><div class="reel-label">ОБРАБОТКА НЕИЗВЕСТНОГО СИГНАЛА</div><div class="reel-window"><div class="reel-track" id="reelTrack"></div><div class="reel-pointer"></div></div><div class="reel-hint" id="reelHint">Определяем объект…</div></div>
-<button class="primary" id="exploreBtn" disabled>ЗАГРУЗИТЬ АРХИВ…</button><div class="small-note" id="remainingText">Экспедиция: 100 Coins · Синхронизация сигнала перед открытием</div></div>
-
-<div class="result" id="result"><div class="eyebrow">ОБНАРУЖЕН ОБЪЕКТ</div><div class="symbol" id="resultSymbol">✧</div><div class="rarity" id="resultRarity">COMMON</div><h3 id="resultName">Название предмета</h3><p id="resultText"></p></div></section>
-<div class="status" id="status"></div>
-<section class="stats"><div class="stat"><b id="coins">1000</b><span>COINS</span></div><div class="stat"><b id="level">1</b><span>УРОВЕНЬ</span></div><div class="stat"><b id="xp">0</b><span>ОПЫТ XP</span></div><div class="stat"><b id="fragments">0</b><span>ФРАГМЕНТЫ</span></div></section>
-<section class="bonus-panel"><div><b>Ежедневный бонус</b><small>Забирай 200 Coins каждый день</small></div><button id="bonusBtn" class="secondary">+200 COINS</button></section>
-<section class="settings-panel"><label><input type="checkbox" id="warnSell" checked> Предупреждать перед продажей редких предметов</label></section>
-</section>
-
-<section class="page" id="page-inventory">
-<div class="eyebrow">YOUR DISCOVERIES / 002</div><h2 class="page-title">Инвентарь</h2><p class="page-sub">Все объекты, которые удалось обнаружить.</p>
-<div class="section-head"><h2>Архив находок</h2><span class="muted" id="itemCount">0 предметов</span></div>
-<div class="items" id="items"><div class="empty" style="grid-column:1/-1">Загружаем архив…</div></div>
-</section>
-
-<section class="page" id="page-collections">
-<div class="eyebrow">COLLECTION INDEX / 003</div><h2 class="page-title">Коллекции</h2><p class="page-sub">Собирай серии предметов и открывай неизвестное.</p>
-<div class="section-head"><h2>Категории</h2><span class="muted" id="collectionCount">5 категорий</span></div>
-<div class="collection-list" id="collections"><div class="empty">Загружаем коллекции…</div></div>
-</section>
-
-<section class="page" id="page-expeditions">
-<div class="eyebrow">FIELD OPERATIONS / 004</div><h2 class="page-title">Экспедиции</h2><p class="page-sub">Выбирай сектор для исследования. Каждая экспедиция связана с отдельной коллекцией находок.</p>
-<div class="expedition-grid" id="expeditionList"><div class="empty">Загружаем доступные сектора…</div></div>
-</section>
-
-<section class="page" id="page-profile">
-<div class="eyebrow">PLAYER DATA / 005</div><h2 class="page-title">Профиль</h2><p class="page-sub">Твой прогресс в babz. COLLECTION.</p>
-<div class="profile-card"><div class="eyebrow">ТЕКУЩИЙ УРОВЕНЬ</div><div class="profile-level">LVL <span id="profileLevel">1</span></div><div class="profile-xpbar"><i id="profileXpBar"></i></div><div class="muted" id="profileXpText">0 / 100 XP до следующего уровня</div></div>
-<div class="profile-grid"><div class="stat"><b id="profileCoins">0</b><span>COINS</span></div><div class="stat"><b id="profileXp">0</b><span>ОПЫТ XP</span></div><div class="stat"><b id="profileFragments">0</b><span>ФРАГМЕНТЫ</span></div><div class="stat"><b id="profileItems">0</b><span>НАЙДЕНО ПРЕДМЕТОВ</span></div></div>
-<div class="section-head"><h2>Настройки</h2></div>
-<section class="settings-panel"><label><input type="checkbox" id="warnSellProfile" checked> Предупреждать перед продажей редких предметов</label></section>
-</section>
-
-<div class="bottom">babz. COLLECTION · EVERYTHING HIDES SOMETHING.</div>
-</main>
-<nav class="bottom-nav" aria-label="Основная навигация"><div class="nav-inner">
-<button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
-<button class="nav-btn" data-page="inventory"><span class="nav-icon">▣</span>Инвентарь</button>
-<button class="nav-btn" data-page="collections"><span class="nav-icon">◈</span>Коллекции</button>
-<button class="nav-btn" data-page="expeditions"><span class="nav-icon">⌖</span>Экспедиции</button>
-<button class="nav-btn" data-page="profile"><span class="nav-icon">◉</span>Профиль</button>
-</div></nav>
-<div class="modal" id="expeditionModal" aria-hidden="true"><div class="modal-box" id="expeditionDetail"></div></div>
-<div class="modal" id="signalModal" aria-hidden="true"><div class="modal-box"><div class="game-eyebrow">МИНИ-ИГРА / SIGNAL LOCK</div><h2 class="game-title">Поймай сигнал</h2><p class="game-desc">Останови маркер внутри светящейся зоны. Чем точнее синхронизация, тем выше оценка исследования.</p><div class="frequency"><div class="target-zone"></div><div class="signal-dot" id="signalDot"></div></div><div class="frequency-labels"><span>LOW</span><span>FREQUENCY</span><span>HIGH</span></div><div class="game-readout" id="gameReadout">МАРКЕР ДВИЖЕТСЯ — ЖДИ МОМЕНТ</div><div class="game-actions"><button class="lock-btn" id="lockSignal">ЗАФИКСИРОВАТЬ</button><button class="cancel-btn" id="cancelSignal">ОТМЕНА</button></div></div></div>
+:root{color-scheme:dark;--bg:#070b12;--panel:#0e1622;--panel2:#121e2c;--line:#233448;--muted:#8295aa;--text:#edf5ff;--cyan:#6de7ff;--blue:#438bff;--gold:#e8c77d;--green:#8ce4b5;--red:#ff7c89}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#1b3851 0,transparent 42%),linear-gradient(180deg,#070b12,#09111b 65%,#070b12);color:var(--text);font:14px Inter,system-ui,sans-serif;min-height:100vh;padding-bottom:90px}button{font:inherit;cursor:pointer;color:inherit}.app{max-width:560px;margin:auto;padding:17px 15px 28px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.logo{font-size:23px;font-weight:950;letter-spacing:-1.6px}.logo i{color:var(--cyan);font-style:normal}.sublogo{font-size:9px;letter-spacing:2.5px;color:#91a9bd;margin-top:2px}.pilot{border:1px solid var(--line);background:#101a27;border-radius:20px;padding:8px 11px;color:#b9c9d8;font-size:10px}.page{display:none}.page.active{display:block;animation:in .2s ease}@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.eyebrow{font-size:9px;letter-spacing:2.1px;color:#83a1ba;text-transform:uppercase}.h1{font-size:29px;letter-spacing:-1.2px;line-height:1.04;margin:7px 0}.muted{color:var(--muted);line-height:1.5}.hero{position:relative;overflow:hidden;border:1px solid #2a4961;border-radius:22px;min-height:230px;padding:19px;background:linear-gradient(120deg,#102337eF,#0c1725e8 55%,#111b29e8);margin:15px 0}.hero:before{content:"";position:absolute;width:260px;height:260px;right:-65px;top:-60px;border-radius:50%;border:1px solid #4d9acb38;box-shadow:0 0 0 22px #4d9acb0b,0 0 0 50px #4d9acb08,0 0 80px #47c9ff1a}.hero:after{content:"";position:absolute;width:100px;height:100px;right:34px;top:44px;background:radial-gradient(circle,#9ff4ff 0,#39a8d7 13%,#16446c 38%,#0d2032 70%);border-radius:50%;box-shadow:0 0 55px #3ec8ff55}.hero-copy{position:relative;z-index:1;max-width:70%}.hero h2{font-size:23px;line-height:1.05;margin:10px 0 8px;letter-spacing:-.7px}.hero p{font-size:11px;color:#a8bed0;line-height:1.5;margin:0}.hero-tag{display:inline-flex;border:1px solid #41708b;background:#173248aa;color:#9beaff;border-radius:6px;padding:5px 8px;font-size:8px;letter-spacing:1.3px}.hero-foot{position:relative;z-index:1;display:flex;gap:8px;margin-top:20px}.btn{border:1px solid #31516a;background:#13283a;border-radius:11px;padding:11px 14px;font-weight:800;font-size:11px}.btn.primary{background:linear-gradient(135deg,#83edff,#48b6e4);color:#07121c;border:0;box-shadow:0 7px 24px #36b9e733}.btn.gold{background:#332d1e;border-color:#75613b;color:#f2d89b}.btn:disabled{opacity:.35;cursor:not-allowed}.section{margin:20px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.section-head b{font-size:14px}.section-head span{font-size:9px;color:var(--muted);letter-spacing:1px}.resource-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.res{border:1px solid var(--line);background:#0d1723;border-radius:12px;padding:10px 8px}.res strong{display:block;font-size:18px}.res small{font-size:8px;letter-spacing:.7px;color:var(--muted)}.res em{font-style:normal;font-size:14px;display:block;margin-bottom:5px}.mission{border:1px solid var(--line);background:linear-gradient(110deg,#111e2c,#0d1621);border-radius:15px;padding:13px;margin:8px 0;display:flex;align-items:center;gap:12px}.mission .glyph{width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#244963,#102131);font-size:20px;border:1px solid #38617a}.mission .info{flex:1;min-width:0}.mission b{display:block;font-size:12px}.mission small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}.mission .state{font-size:8px;letter-spacing:1px;color:var(--cyan)}.card{border:1px solid var(--line);background:linear-gradient(135deg,#101d2a,#0b131e);border-radius:17px;padding:15px;margin:10px 0}.progress{height:5px;background:#1d2b3a;border-radius:9px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#4b9dff,#7cecff);border-radius:9px}.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#08111deF;border-top:1px solid #203348;backdrop-filter:blur(18px);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.tab-inner{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tab{border:0;background:transparent;color:#73879a;padding:7px 2px;border-radius:10px;font-size:8px;display:grid;gap:4px;justify-items:center}.tab span{font-size:18px;line-height:1}.tab.active{color:var(--cyan);background:#163148}.map{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.sector{min-height:145px;border:1px solid #2a4155;border-radius:15px;padding:13px;position:relative;overflow:hidden;background:linear-gradient(145deg,#19364b,#0d1724 70%)}.sector:after{content:"";position:absolute;width:120px;height:120px;right:-45px;bottom:-48px;border-radius:50%;border:1px solid #6be6ff44;box-shadow:0 0 0 14px #6be6ff0b,0 0 45px #48bde522}.sector.locked{filter:saturate(.4);opacity:.55}.sector .num{font-size:8px;letter-spacing:1.5px;color:#90b3ca}.sector b{display:block;font-size:13px;margin:9px 0 5px;position:relative;z-index:1}.sector small{font-size:9px;color:#9bb0c0;line-height:1.4;display:block;max-width:90%;position:relative;z-index:1}.sector button{margin-top:12px;position:relative;z-index:1;font-size:9px;padding:7px 9px}.node-list{display:grid;gap:8px;margin:15px 0}.node{display:flex;gap:11px;align-items:center;padding:12px;border:1px solid var(--line);background:#0e1925;border-radius:13px}.node .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#17354a;color:var(--cyan);font-weight:900}.node.done .n{background:#183c32;color:var(--green)}.node b{font-size:11px;display:block}.node small{font-size:9px;color:var(--muted)}.node button{margin-left:auto;font-size:9px;padding:7px 9px}.modal{position:fixed;z-index:30;inset:0;background:#02060bd9;display:none;align-items:flex-end;justify-content:center;padding:12px}.modal.show{display:flex}.modalbox{width:min(540px,100%);max-height:88vh;overflow:auto;background:linear-gradient(150deg,#14283a,#0a121d 65%);border:1px solid #31516a;border-radius:22px;padding:19px;box-shadow:0 20px 80px #000b}.modalbox h2{font-size:22px;margin:7px 0}.modalbox p{font-size:11px;color:#a7bacb;line-height:1.5}.choice{width:100%;text-align:left;margin:6px 0;border:1px solid #2a4b64;background:#112437;border-radius:11px;padding:12px;font-size:11px}.choice:hover{border-color:var(--cyan)}.choice:disabled{opacity:.4}.feedback{padding:12px;border-radius:11px;background:#132b2c;border:1px solid #28534e;color:#b8f1d8;font-size:11px;line-height:1.5;margin:10px 0}.feedback.bad{background:#301b24;border-color:#61313e;color:#ffc2cb}.archive{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.artifact{border:1px solid var(--line);background:#101b28;border-radius:13px;padding:12px;text-align:center}.artifact .art{height:68px;display:grid;place-items:center;font-size:35px;color:var(--cyan);text-shadow:0 0 20px #5be3ff66}.artifact b{font-size:11px;display:block}.artifact small{font-size:8px;color:var(--muted)}.quest{border:1px solid var(--line);border-radius:13px;padding:12px;background:#101b28;margin:8px 0}.quest b{font-size:11px}.quest small{display:block;color:var(--muted);font-size:9px;margin:5px 0}.pill{display:inline-block;border:1px solid #31536a;color:#8ceaff;border-radius:20px;padding:4px 8px;font-size:8px;letter-spacing:1px}.toast{position:fixed;z-index:50;left:50%;bottom:88px;transform:translateX(-50%);background:#d9f7ff;color:#08121b;border-radius:10px;padding:10px 14px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1}.bossbar{height:8px;background:#35212b;border-radius:9px;overflow:hidden;margin:12px 0}.bossbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff7188,#ffbd82);transition:width .3s}.small{font-size:9px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.divider{height:1px;background:var(--line);margin:13px 0}@media(max-width:390px){.resource-grid{grid-template-columns:repeat(2,1fr)}.hero-copy{max-width:78%}.hero:after{right:12px;opacity:.65}.map{grid-template-columns:1fr 1fr}}
+</style></head><body><main class="app"><header class="top"><div><div class="logo">babz<i>.</i></div><div class="sublogo">UNKNOWN / RESEARCH DIVISION</div></div><div class="pilot" id="pilot">PILOT · 001</div></header>
+<section class="page active" id="page-station"><div class="eyebrow">RESEARCH STATION / CHAPTER 01</div><h1 class="h1">Станция пробуждается.</h1><p class="muted">Неизвестный сигнал нарушил тишину. Восстанови системы и выясни, что находится за пределами станции.</p><div class="hero"><div class="hero-copy"><span class="hero-tag">INCOMING TRANSMISSION · 01</span><h2 id="heroTitle">Сигнал обнаружен</h2><p id="heroText">Источник неизвестен. Сектор «Эхо» отвечает на запросы станции.</p><div class="hero-foot"><button class="btn primary" onclick="go('world')">ОТКРЫТЬ МИР ↗</button></div></div></div><div class="section"><div class="section-head"><b>Ресурсы станции</b><span>LIVE DATA</span></div><div class="resource-grid" id="resources"></div></div><div class="section"><div class="section-head"><b>Текущая задача</b><span id="chapterProgress">ГЛАВА 01 · 0%</span></div><div class="card"><div class="row"><b id="currentTask">Запустить главный терминал</b><span class="pill">MAIN OBJECTIVE</span></div><p class="muted" id="taskDesc">Восстанови питание, чтобы принять входящий сигнал.</p><div class="progress"><i id="chapterBar" style="width:0%"></i></div><button class="btn primary" style="margin-top:13px" onclick="go('quests')">ПЕРЕЙТИ К ЗАДАНИЯМ</button></div></div><div class="section"><div class="section-head"><b>Состояние станции</b><span>SYSTEM STATUS</span></div><div class="mission"><div class="glyph">⌁</div><div class="info"><b>Коммуникационный узел</b><small id="commStatus">Ожидает восстановления</small></div><span class="state" id="commState">OFFLINE</span></div><div class="mission"><div class="glyph">⛭</div><div class="info"><b>Исследовательская лаборатория</b><small>Доступ к анализу находок</small></div><span class="state">ONLINE</span></div></div></section>
+<section class="page" id="page-world"><div class="eyebrow">SECTOR MAP / 001</div><h1 class="h1">Неизвестная территория</h1><p class="page-sub muted">Каждый сектор — отдельная экспедиция с маршрутами, событиями, находками и испытаниями. Это не рулетка.</p><div class="map" id="sectorMap"></div><div class="card"><span class="pill">FIELD PROTOCOL</span><h3 style="margin:9px 0 5px;font-size:14px">Как проходят экспедиции</h3><p class="muted" style="font-size:10px;margin:0">Выбирай узлы маршрута, изучай окружение, решай задачи и расходуй ресурсы только там, где это оправдано. Важные решения влияют на награду и доступные пути.</p></div></section>
+<section class="page" id="page-archive"><div class="eyebrow">UNKNOWN ARCHIVE / 003</div><h1 class="h1">Архив открытий</h1><p class="page-sub muted">Объекты, записи и следы цивилизации, найденные во время экспедиций.</p><div class="row" style="margin:12px 0"><span class="pill" id="archiveCount">0 / 6 ОБЪЕКТОВ</span><span class="small">CHAPTER 01</span></div><div class="archive" id="archive"></div><div class="card"><b style="font-size:12px">Коллекционные категории</b><p class="muted" style="font-size:10px">Сигналы · Артефакты · Кристаллы · Организмы · Реликты будущего. Новые предметы открываются за исследование, а не случайным вращением.</p></div></section>
+<section class="page" id="page-quests"><div class="eyebrow">MISSION CONTROL / 004</div><h1 class="h1">Журнал заданий</h1><p class="page-sub muted">Основная линия главы и дополнительные задачи станции.</p><div id="questList"></div></section>
+<section class="page" id="page-profile"><div class="eyebrow">PILOT RECORD / 005</div><h1 class="h1">Профиль исследователя</h1><div class="card"><div class="row"><div><span class="small">CALLSIGN</span><h2 style="margin:5px 0">UNKNOWN PILOT</h2></div><span style="font-size:30px">◉</span></div><div class="divider"></div><div class="resource-grid"><div class="res"><strong id="profileXp">0</strong><small>ОПЫТ</small></div><div class="res"><strong id="profileLevel">1</strong><small>УРОВЕНЬ</small></div><div class="res"><strong id="profileMissions">0</strong><small>МИССИИ</small></div><div class="res"><strong id="profileFinds">0</strong><small>НАХОДКИ</small></div></div></div><div class="card"><b style="font-size:12px">Сохранение прогресса</b><p class="muted" style="font-size:10px">Прогресс, ресурсы, экспедиции и награды сохраняются на сервере и доступны при входе с другого устройства.</p><span class="pill">SERVER SAVE · ACTIVE</span></div></section>
+</main><nav class="tabs"><div class="tab-inner"><button class="tab active" data-go="station"><span>⌂</span>СТАНЦИЯ</button><button class="tab" data-go="world"><span>⌖</span>МИР</button><button class="tab" data-go="archive"><span>◈</span>АРХИВ</button><button class="tab" data-go="quests"><span>☷</span>ЗАДАНИЯ</button><button class="tab" data-go="profile"><span>◉</span>ПРОФИЛЬ</button></div></nav>
+<div class="modal" id="modal"><div class="modalbox" id="modalContent"></div></div><div class="toast" id="toast"></div>
 <script>
-(() => {
-const API_URL = "https://xrhupsqupuwjramwmkac.supabase.co/functions/v1/api";
-const tg = window.Telegram?.WebApp;
-const $ = id => document.getElementById(id);
-const COLS = ["Сигналы","Артефакты","Кристаллы","Организмы","Реликты будущего"];
-const ICONS = ["⌁","◈","✧","◉","⟡"];
-const EXPEDITIONS = [
-  {title:"Станция «Эхо»",place:"СИГНАЛЬНЫЙ УЗЕЛ",desc:"Заброшенный ретранслятор продолжает передавать неизвестные импульсы.",glyph:"⌁",tone:"#273b45"},
-  {title:"Хранилище №07",place:"ЗАКРЫТЫЙ ОБЪЕКТ",desc:"Внутри обнаружены предметы неизвестного назначения и происхождения.",glyph:"◈",tone:"#3b3048"},
-  {title:"Глубинный разлом",place:"ГЕОЛОГИЧЕСКИЙ СЕКТОР",desc:"Под поверхностью зафиксированы кристаллические структуры с необычным свечением.",glyph:"✧",tone:"#263b4a"},
-  {title:"Зона биосигнала",place:"НЕИЗУЧЕННАЯ СРЕДА",desc:"Датчики фиксируют движение организмов, не внесённых ни в один каталог.",glyph:"◉",tone:"#2c4035"},
-  {title:"Реликтовый комплекс",place:"СЕКТОР ВНЕ КАРТЫ",desc:"Следы неизвестной технологии и объекты, которые не должны существовать.",glyph:"⟡",tone:"#44352a"}
+const API_URL='https://xrhupsqupuwjramwmkac.supabase.co/functions/v1/api';
+const tg=window.Telegram?.WebApp;
+let game=null, busy=false, activeSector=null;
+const sectors=[
+ {id:'echo',num:'SECTOR 01',name:'Станция «Эхо»',desc:'Заброшенный ретранслятор и первый источник сигнала.',glyph:'⌁',nodes:['Входной шлюз','Журнал оператора','Передатчик']},
+ {id:'rift',num:'SECTOR 02',name:'Глубинный разлом',desc:'Кристаллическая сеть под поверхностью планеты.',glyph:'✧',nodes:['Спуск в разлом','Кристаллический узел','Сердце разлома','Страж сигнала']},
+ {id:'vault',num:'SECTOR 03',name:'Хранилище №07',desc:'Комплекс неизвестной цивилизации за запечатанной дверью.',glyph:'◈',nodes:['Внешний периметр','Зал архивов','Страж хранилища']}
 ];
-const EXPEDITION_PHOTOS = [
-  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85"
+const objects=[
+ {id:'log',name:'Журнал оператора',cat:'СИГНАЛЫ',glyph:'▤',rarity:'COMMON'},
+ {id:'coil',name:'Ионная катушка',cat:'АРТЕФАКТЫ',glyph:'◉',rarity:'UNCOMMON'},
+ {id:'crystal',name:'Синий резонатор',cat:'КРИСТАЛЛЫ',glyph:'✧',rarity:'RARE'},
+ {id:'seed',name:'Спора-7',cat:'ОРГАНИЗМЫ',glyph:'❋',rarity:'RARE'},
+ {id:'seal',name:'Печать создателей',cat:'РЕЛИКТЫ БУДУЩЕГО',glyph:'⟡',rarity:'EPIC'},
+ {id:'core',name:'Ядро «Эхо»',cat:'АРТЕФАКТЫ',glyph:'◈',rarity:'LEGENDARY'}
 ];
-const RU = {COMMON:"ОБЫЧНЫЙ",UNCOMMON:"НЕОБЫЧНЫЙ",RARE:"РЕДКИЙ",EPIC:"ЭПИЧЕСКИЙ",LEGENDARY:"ЛЕГЕНДАРНЫЙ",SECRET:"СЕКРЕТНЫЙ"};
-// рисунки предметов: B объём, L светлые линии, D тёмные детали
-const P = d => `<path d="${d}" fill="B"/>`, K = d => `<path d="${d}" fill="D"/>`,
-  S = (d, w = 4) => `<path d="${d}" fill="none" stroke="L" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
-  C = (x, y, r, f = "B") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
-const ART = [
- P("M14 34h72v46H14z")+C(34,57,14,"D")+S("M56 46h22M56 56h22M56 66h12M30 34L66 12"),
- P("M44 46h12l8 40H36z")+S("M50 46L44 24 58 12M50 44L26 26M62 54l12-6",5)+C(58,12,4,"L"),
- P("M40 30h20l8 50H32z")+K("M42 18h16v12H42z")+S("M20 14l18 8M80 14L62 22M18 90q16-8 32 0t32 0"),
- P("M22 30Q50 100 78 30Z")+S("M50 60l18-40M62 12q14 2 18 16M58 4q28 2 32 30")+C(68,20,5,"L"),
- P("M18 38h64v44H18z")+C(50,60,13,"D")+S("M50 38V20M70 22H30l10-9M30 22l10 9"),
- C(50,50,30,"D")+S("M10 50q8-30 16 0t16 0 16 0 16 0 16 0",5)+`<circle cx="50" cy="50" r="38" fill="none" stroke="B" stroke-width="5"/>`,
- C(50,50,34)+C(50,50,24,"D")+S("M48 26l6 18-12 12 10 20"),
- C(34,32,20)+C(34,32,9,"D")+P("M45 42l40 40-8 8-9-9-7 7-7-7 6-6-22-24z"),
- P("M20 18q30-14 60 0 2 50-30 70Q18 68 20 18z")+K("M30 40q10-8 18 2-9 8-18-2zM52 42q8-10 18-2-9 10-18 2zM38 66h24l-12 6z"),
- C(50,52,36)+C(50,52,27,"D")+P("M50 30l8 24H42z")+S("M50 74l-7-20h14zM44 10h12"),
- P("M26 16h48L54 50l20 34H26l20-34z")+S("M22 14h56M22 86h56")+C(50,70,7,"L")+S("M94 40a46 46 0 0 0-10-18M84 22v12h12"),
- P("M14 74L10 26l22 20 18-32 18 32 22-20-4 48z")+S("M16 84h68",7)+C(50,56,7,"L")+C(30,62,4,"L")+C(70,62,4,"L"),
- P("M36 82L26 48l22-32 24 40-12 28z")+S("M48 16l2 46-14 20M50 62l22-6"),
- P("M14 84l6-34 14 34zM34 84l10-60 16 60zM60 84l14-44 12 44z")+S("M10 86h80M44 24l4 60"),
- P("M62 12a40 40 0 1 0 22 62Q46 74 62 12z")+S("M30 40l8 14-6 14"),
- P("M50 6l18 30-6 52H38l-6-52z")+S("M50 6v82M14 30q-6 12 0 24M86 30q6 12 0 24M24 36q-3 6 0 12M76 36q3 6 0 12"),
- P("M62 6L22 56h22l-8 38 42-54H54z")+S("M62 6L44 56M14 24l10 6M84 72l8 6"),
- P("M58 40a24 24 0 1 1-1 48 24 24 0 0 1 1-48z")+S("M42 46L8 10M52 40L32 8M38 62L6 42",6)+C(60,64,9,"L"),
- P("M10 80q4-30 24-22 8-30 30-14 24-4 26 36z")+C(32,66,4,"L")+C(54,52,5,"L")+C(72,68,3,"L")+C(46,72,3,"L"),
- P("M50 12q34 34 28 56a29 29 0 0 1-56 0q-6-22 28-56z")+S("M36 68q4 14 18 14")+C(50,56,6,"L"),
- C(50,28,13)+P("M24 40h52q14 46-26 50-40-4-26-50z")+S("M50 40v48M26 48L8 38M74 48l18-10M26 68L8 78M74 68l18 10M44 16L34 6M56 16L66 6"),
- P("M42 50h16l8 40H34z")+P("M10 52q4-42 40-42t40 42q-40 12-80 0z")+C(34,34,6,"D")+C(62,28,8,"D"),
- P("M16 48q0-36 34-36t34 36q-34 10-68 0z")+S("M28 54q-8 14 0 30M42 58q10 16-2 34M58 58q-10 18 4 32M72 54q10 14 0 28")+C(36,30,5,"L"),
- P("M4 50Q50 2 96 50 50 98 4 50z")+C(50,50,22,"D")+C(50,50,11,"L")+C(56,43,5,"#fff"),
- P("M24 24h52v52H24z")+K("M38 38h24v24H38z")+S("M34 24V10M50 24V10M66 24v30M34 76v14M50 76v14M66 76v14M24 36H10M24 64H10M76 36h14M76 64l10 8"),
- P("M30 18h40v70H30z")+K("M36 66h28v16H36z")+P("M40 8h20v10H40z")+S("M54 26L42 48h16L46 64"),
- C(50,54,19)+C(50,54,8,"L")+S("M34 42L18 28M66 42l16-14M34 68L20 82M66 68l14 14")+S("M6 26h24M70 26h24",6),
- C(50,44,34)+C(50,44,22,"D")+C(58,36,7,"L")+S("M26 74l-8 16h64l-8-16",6),
- P("M50 8l36 20-36 20-36-20z")+P("M14 28l36 20v44L14 72z")+K("M86 28L50 48v44l36-20z")+S("M50 48v44M8 92q42 10 84 0"),
- C(50,50,40,"D")+`<circle cx="50" cy="50" r="40" fill="none" stroke="B" stroke-width="5"/>`+S("M36 38q2-18 18-16t10 18q-14 6-14 20",8)+C(50,76,6,"L")
+const missions=[
+ {id:'restore_terminal',title:'Запустить главный терминал',desc:'Восстановить питание исследовательской станции.',reward:'+2 детали · +20 XP',type:'terminal'},
+ {id:'explore_echo',title:'Экспедиция: станция «Эхо»',desc:'Исследовать ретранслятор и восстановить журнал оператора.',reward:'Данные · артефакт · +40 XP',type:'sector'},
+ {id:'explore_rift',title:'Экспедиция: глубинный разлом',desc:'Изучить кристаллическую сеть и найти резонатор.',reward:'Осколки · кристалл · +50 XP',type:'sector'},
+ {id:'defeat_sentinel',title:'Протокол: Страж сигнала',desc:'Преодолеть защиту ядра и раскрыть источник сигнала.',reward:'Ядро «Эхо» · +100 XP',type:'boss'}
 ];
-const HUE = {COMMON:["#e8edf5","#5b6475"],UNCOMMON:["#b9ffd2","#17804a"],RARE:["#bfe0ff","#1f5fc4"],EPIC:["#e4ccff","#6a2fc0"],LEGENDARY:["#fff1b8","#c07a00"],SECRET:["#ffc2d8","#c01860"]};
-document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute"><defs>' +
-  Object.entries(HUE).map(([k, [a, b]]) => `<radialGradient id="g${k}" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join("") + "</defs></svg>");
-function itemPhoto(it) {
-  const raw = it?.image_url || it?.image || it?.imageUrl || it?.photo_url || it?.photo;
-  if (typeof raw !== "string") return "";
-  try { const u = new URL(raw, location.href); return /^https?:$/.test(u.protocol) ? u.href : ""; } catch (_) { return ""; }
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2300)}
+function modal(html){document.getElementById('modalContent').innerHTML=html;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.go===id));render();window.scrollTo(0,0)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function initData(){return tg?.initData||''}
+async function api(action,payload={}){
+ if(busy) throw new Error('Подожди завершения предыдущего действия');
+ busy=true;
+ try{
+  const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:initData(),action,...payload})});
+  const data=await response.json().catch(()=>({error:'Некорректный ответ сервера'}));
+  if(!response.ok) throw new Error(data.error||'Ошибка запроса');
+  return data;
+ } finally {busy=false;}
 }
-function art(it, size, have = true) {
-  const photo = itemPhoto(it);
-  if (photo) return `<img src="${esc(photo)}" alt="${esc(it.name || "Объект")}" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:12px;display:block;margin:0 auto 8px;${have ? "" : "filter:brightness(.22)"}" loading="lazy">`;
-  const [light] = HUE[it.rarity] || HUE.COMMON;
-  const body = (ART[(Number(it.id) - 1) % ART.length] || C(50, 50, 30)).replace(/"B"/g, `"url(#g${it.rarity})"`).replace(/"L"/g, `"${light}"`).replace(/"D"/g, '"#10121a"');
-  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" style="display:block;margin:0 auto 8px;filter:${have ? `drop-shadow(0 0 9px ${light}88)` : "brightness(.22)"}">${body}</svg>`;
+function unknown(){return game?.unknown||{resources:{data:0,parts:0,energy:0,shards:0,xp:0},chapter:{},sectors:[],nodes:[],sectorProgress:[],quests:[],playerQuests:[],nodeResults:[],stories:[]}}
+function res(){return unknown().resources||{}}
+function progress(id){return unknown().sectorProgress.find(x=>x.sector_id===id)||{status:'locked',current_node:0}}
+function questDone(id){const q=unknown().playerQuests.find(x=>x.quest_id===id);return q?.status==='claimed'||q?.status==='completed'}
+function terminalDone(){return !!unknown().chapter?.terminal_restored}
+function bossDone(){return !!unknown().chapter?.boss_defeated}
+function findIds(){const ids=new Set();for(const row of unknown().nodeResults||[]){const item=row.result?.reward?.item;if(item)ids.add(item)}if(bossDone())ids.add('core');return ids}
+function pct(){let n=0;if(terminalDone())n++;if(progress('echo').status==='completed')n++;if(progress('rift').status==='completed')n++;if(bossDone())n++;return Math.round(n/4*100)}
+function render(){
+ const r=res(), c=unknown().chapter||{}, finds=findIds();
+ document.getElementById('resources').innerHTML=[['⌁','ДАННЫЕ',r.data??0],['⛭','ДЕТАЛИ',r.parts??0],['ϟ','ЭНЕРГИЯ',r.energy??0],['✧','ОСКОЛКИ',r.shards??0]].map(x=>`<div class="res"><em>${x[0]}</em><strong>${x[2]}</strong><small>${x[1]}</small></div>`).join('');
+ const percent=pct();document.getElementById('chapterProgress').textContent='ГЛАВА 01 · '+percent+'%';document.getElementById('chapterBar').style.width=percent+'%';
+ const next=missions.find(m=>!questDone(m.id));document.getElementById('currentTask').textContent=next?.title||'Глава завершена';document.getElementById('taskDesc').textContent=next?.desc||'Сигнал расшифрован. Следующая глава скоро будет доступна.';
+ document.getElementById('heroTitle').textContent=bossDone()?'Источник найден':'Сигнал обнаружен';document.getElementById('heroText').textContent=bossDone()?'Внутри ядра обнаружены координаты объекта за пределами карты.':'Источник неизвестен. Сектор «Эхо» отвечает на запросы станции.';
+ document.getElementById('commStatus').textContent=terminalDone()?'Питание восстановлено · сигнал принят':'Ожидает восстановления';document.getElementById('commState').textContent=terminalDone()?'ONLINE':'OFFLINE';
+ document.getElementById('profileXp').textContent=r.xp??0;document.getElementById('profileLevel').textContent=1+Math.floor((r.xp??0)/100);document.getElementById('profileMissions').textContent=missions.filter(m=>questDone(m.id)).length;document.getElementById('profileFinds').textContent=finds.size;
+ document.getElementById('archiveCount').textContent=finds.size+' / 6 ОБЪЕКТОВ';document.getElementById('archive').innerHTML=objects.map(o=>{const got=finds.has(o.id);return `<div class="artifact" style="opacity:${got?1:.4}"><div class="art">${got?o.glyph:'?'}</div><b>${got?o.name:'Неизвестный объект'}</b><small>${got?o.cat+' · '+o.rarity:'ДАННЫЕ ЗАШИФРОВАНЫ'}</small></div>`}).join('');
+ document.getElementById('sectorMap').innerHTML=sectors.map(x=>{const st=progress(x.id).status, unlocked=st!=='locked', done=st==='completed';return `<article class="sector ${unlocked?'':'locked'}"><div class="num">${x.num}</div><div style="font-size:23px;margin-top:6px">${x.glyph}</div><b>${x.name}</b><small>${x.desc}</small><button class="btn ${done?'':'primary'}" ${unlocked?'':'disabled'} onclick="openSector('${x.id}')">${done?'ПРОЙДЕНО':st==='active'?'ПРОДОЛЖИТЬ':'ОТКРЫТЬ СЕКТОР'}</button></article>`}).join('');
+ document.getElementById('questList').innerHTML=missions.map((m,i)=>{const done=questDone(m.id);let action=m.type==='terminal'?'startTerminal()':m.type==='sector'?(m.id==='explore_echo'?'openSector(\'echo\')':'openSector(\'rift\')'):'startBoss()';return `<div class="quest"><div class="row"><b>${String(i+1).padStart(2,'0')} / ${m.title}</b><span class="pill">${done?'ЗАВЕРШЕНО':'ОСНОВНОЕ'}</span></div><small>${m.desc}</small><div class="row"><span class="small">${m.reward}</span><button class="btn ${done?'':'primary'}" ${done?'disabled':''} onclick="${action}">${done?'ГОТОВО':'НАЧАТЬ'}</button></div></div>`}).join('');
 }
-let data = null, busy = false, open = null, actionBusy = false;
-let selectedCollectionId = Number(localStorage.getItem("babz_selected_collection") || 0) || null;
-let signalTimer = null, signalPosition = 0, signalDirection = 1, signalLocked = false, pendingExplore = false;
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-const ownedSet = d => new Set((d.owned || []).map(x => Number(x?.item_id ?? x)));
-const status = t => { $("status").textContent = t || ""; $("status").classList.toggle("show", !!t); };
-
-async function api(action, extra = {}) {
-  const r = await fetch(API_URL, {method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({initData: tg.initData, action, ...extra})});
-  const j = await r.json().catch(() => ({error: "Некорректный ответ сервера"}));
-  if (j.error || !r.ok) throw Error(j.error || "Ошибка " + r.status);
-  return j;
-}
-
-const inventoryMap = d => new Map((d.inventory || []).map(row => [Number(row.item_id), Number(row.qty || 0)]));
-const card = (it, have, qty = 0, sellable = false) => `<article class="item" data-item-id="${Number(it.id)}" style="text-align:center${have ? "" : ";opacity:.6"}">
-  ${art(it, 72, have)}
-  <b>${have ? esc(it.name) : "Не найдено"}</b>
-  <small class="${esc(it.rarity)}">${RU[it.rarity] || esc(it.rarity)}</small>
-  ${have ? `<div class="item-meta">Количество: ${qty}</div>` : ""}
-  ${sellable && have ? `<button class="sell-btn" data-sell="${Number(it.id)}">ПРОДАТЬ</button>` : ""}
-</article>`;
-
-function isBonusClaimed(player) {
-  const today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
-  return player.bonus_day === today;
-}
-
-function render() {
-  const p = data.player || {}, items = data.items || [], owned = ownedSet(data);
-  const inventory = inventoryMap(data);
-  const found = items.filter(x => owned.has(Number(x.id)) && (inventory.get(Number(x.id)) ?? 1) > 0);
-
-  $("playerName").textContent = p.name || "Исследователь";
-  $("coins").textContent = p.coins ?? 0;
-  $("level").textContent = Math.floor((p.xp || 0) / 100) + 1;
-  $("xp").textContent = p.xp || 0;
-  $("fragments").textContent = p.fragments || 0;
-  $("itemCount").textContent = found.length + " из " + items.length;
-
-  $("items").innerHTML = found.length
-    ? found.map(x => card(x, true, inventory.get(Number(x.id)) ?? 1, true)).join("")
-    : '<div class="empty" style="grid-column:1/-1">Архив пуст. Проведи первое исследование.</div>';
-
-  const collections = data.collections || [];
-  if (selectedCollectionId && !collections.some(c => Number(c.id) === Number(selectedCollectionId))) {
-    selectedCollectionId = null;
-    localStorage.removeItem("babz_selected_collection");
-  }
-  const selected = collections.find(c => Number(c.id) === Number(selectedCollectionId));
-  const selectedIndex = selected ? collections.findIndex(c => Number(c.id) === Number(selected.id)) : -1;
-  $("selectedCollectionBox").innerHTML = selected
-    ? `<div class="collection-icon">${ICONS[selectedIndex] || "◈"}</div><div class="selected-collection-info"><b>${esc(selected.name)}</b><small>Выбрана для следующего исследования</small></div><button class="change-collection" data-go-collections>ИЗМЕНИТЬ</button>`
-    : `<div class="selected-collection-info"><b>Коллекция не выбрана</b><small>Выбери коллекцию перед исследованием</small></div><button class="change-collection" data-go-collections>ВЫБРАТЬ</button>`;
-
-  $("collectionCount").textContent = collections.length + " коллекций";
-  $("collections").innerHTML = collections.map((collection, i) => {
-    const id = Number(collection.id);
-    const all = items.filter(x => Number(x.collection_id) === id);
-    const n = all.filter(x => owned.has(Number(x.id)) && (inventory.get(Number(x.id)) ?? 1) > 0).length;
-    const pct = all.length ? Math.round(n / all.length * 100) : 0;
-    const isSelected = id === Number(selectedCollectionId);
-    return `<div class="collection${isSelected ? " selected" : ""}" data-col="${id}" style="cursor:pointer"><div class="collection-photo" style="background-image:url('${EXPEDITION_PHOTOS[i % EXPEDITION_PHOTOS.length]}')"></div>
-      <div class="collection-info"><b>${esc(collection.name)}</b><small>${n} / ${all.length} найдено</small><div class="bar"><i style="width:${pct}%"></i></div></div>
-      <div class="collection-actions"><button class="choose-btn${isSelected ? " chosen" : ""}" data-select-col="${id}">${isSelected ? "ВЫБРАНА" : "ВЫБРАТЬ"}</button><span class="muted">${open === id ? "▲" : "▼"}</span></div></div>` +
-      (open === id ? `<div class="items">${all.map(x => card(x, owned.has(Number(x.id)) && (inventory.get(Number(x.id)) ?? 1) > 0, inventory.get(Number(x.id)) ?? 0, false)).join("")}</div>` : "");
-  }).join("") || '<div class="empty">Коллекции пока не добавлены.</div>';
-
-  const expRoot = $("expeditionList");
-  if (expRoot) expRoot.innerHTML = collections.map((c, i) => {
-    const cfg = EXPEDITIONS[i] || {title:"Неизвестный сектор",place:"СЕКТОР",desc:"Данные сектора пока отсутствуют.",glyph:"⌖",tone:"#29313d"};
-    const all = items.filter(x => Number(x.collection_id) === Number(c.id));
-    const n = all.filter(x => owned.has(Number(x.id)) && (inventory.get(Number(x.id)) ?? 1) > 0).length;
-    const pct = all.length ? Math.round(n / all.length * 100) : 0;
-    const chosen = Number(c.id) === Number(selectedCollectionId);
-    return `<button class="expedition-card" data-expedition="${Number(c.id)}"><div class="expedition-art" style="background-image:linear-gradient(0deg,#10141b55,#10141b00),url('${EXPEDITION_PHOTOS[i % EXPEDITION_PHOTOS.length]}')"><span class="expedition-glyph">${cfg.glyph}</span></div><div class="expedition-copy"><div class="expedition-foot"><span>${cfg.place}</span><span class="expedition-tag">${chosen ? "АКТИВНАЯ" : "ДОСТУПНА"}</span></div><b>${cfg.title}</b><p>${cfg.desc}</p><div class="expedition-foot"><span>АРХИВ: ${n}/${all.length}</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="expedition-foot" style="margin-top:12px;color:var(--accent)"><span>ОТКРЫТЬ ЭКСПЕДИЦИЮ</span><span>↗</span></div></div></button>`;
-  }).join("") || '<div class="empty">Экспедиции пока недоступны.</div>';
-
-  const coins = Number(p.coins || 0);
-  $("remainingText").textContent = "Стоимость исследования: 100 Coins";
-  $("exploreBtn").disabled = busy || coins < 100 || !selected;
-  $("exploreBtn").textContent = busy ? "ИССЛЕДУЕМ…" : coins < 100 ? "НЕДОСТАТОЧНО COINS" : !selected ? "ВЫБРАТЬ КОЛЛЕКЦИЮ" : "ИССЛЕДОВАТЬ КОЛЛЕКЦИЮ";
-
-  const claimed = isBonusClaimed(p);
-  $("bonusBtn").disabled = claimed || actionBusy;
-  $("bonusBtn").textContent = claimed ? "УЖЕ ПОЛУЧЕН" : actionBusy ? "ЗАГРУЗКА…" : "+200 COINS";
-
-  $("warnSell").checked = p.warn_sell !== false;
-  $("warnSellProfile").checked = p.warn_sell !== false;
-  const level = Math.floor((p.xp || 0) / 100) + 1;
-  const levelXp = Number(p.xp || 0) % 100;
-  $("profileLevel").textContent = level;
-  $("profileXpBar").style.width = levelXp + "%";
-  $("profileXpText").textContent = levelXp + " / 100 XP до следующего уровня";
-  $("profileCoins").textContent = p.coins ?? 0;
-  $("profileXp").textContent = p.xp || 0;
-  $("profileFragments").textContent = p.fragments || 0;
-  $("profileItems").textContent = found.length;
-}
-
-// ищем в ответе объект с предметом, даже если сервер его во что-то завернул
-function find(o) {
-  if (typeof o === "string") { try { o = JSON.parse(o); } catch (_) { return null; } }
-  if (!o || typeof o !== "object") return null;
-  if (o.item && typeof o.item === "object") return o;
-  for (const v of Object.values(o)) { const f = find(v); if (f) return f; }
-  return null;
-}
-
-// ищем в ответе объект с предметом, даже если сервер его во что-то завернул
-function find(o) {
-  if (typeof o === "string") { try { o = JSON.parse(o); } catch (_) { return null; } }
-  if (!o || typeof o !== "object") return null;
-  if (o.item && typeof o.item === "object") return o;
-  for (const v of Object.values(o)) { const f = find(v); if (f) return f; }
-  return null;
-}
-
-function wait(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
-
-async function spinRoulette(winner) {
-  const pool = (data?.items || []).filter(x => x && x.id);
-  if (!pool.length) return;
-  const track = $("reelTrack");
-  const wrap = $("reelWrap");
-  const result = $("result");
-  result.classList.remove("show");
-  wrap.classList.add("show");
-  $("reelHint").textContent = "Определяем объект…";
-
-  const winnerIndex = 25;
-  const sequence = Array.from({length: 34}, (_, i) =>
-    i === winnerIndex ? winner : pool[Math.floor(Math.random() * pool.length)]
-  );
-  track.style.transition = "none";
-  track.style.transform = "translateX(0)";
-  track.innerHTML = sequence.map((it, i) =>
-    `<div class="reel-card ${i === winnerIndex ? "winner" : ""}">${art(it, 48, true)}<small class="${esc(it.rarity)}">${esc(RU[it.rarity] || it.rarity || "")}</small></div>`
-  ).join("");
-  await wait(80);
-  const cardWidth = 88, gap = 8, windowWidth = track.parentElement.clientWidth;
-  const centerOffset = (windowWidth / 2) - (cardWidth / 2);
-  const target = winnerIndex * (cardWidth + gap) - centerOffset + 10;
-  track.style.transition = "transform 5.2s cubic-bezier(.08,.72,.08,1)";
-  track.style.transform = `translateX(${-target}px)`;
-  await wait(5450);
-  $("reelHint").textContent = "Объект обнаружен";
-}
-
-function openSignalGame() {
-  if (busy || !data || Number(data.player?.coins || 0) < 100 || !selectedCollectionId) return;
-  pendingExplore = true; signalLocked = false; signalPosition = 0; signalDirection = 1;
-  $("gameReadout").textContent = "МАРКЕР ДВИЖЕТСЯ — ЖДИ МОМЕНТ";
-  $("signalModal").classList.add("show");
-  $("signalModal").setAttribute("aria-hidden", "false");
-  const dot = $("signalDot");
-  clearInterval(signalTimer);
-  signalTimer = setInterval(() => {
-    if (signalLocked) return;
-    signalPosition += signalDirection * 2.15;
-    if (signalPosition >= 100) { signalPosition = 100; signalDirection = -1; }
-    if (signalPosition <= 0) { signalPosition = 0; signalDirection = 1; }
-    dot.style.left = signalPosition + "%";
-  }, 24);
-  tg?.HapticFeedback?.selectionChanged();
-}
-function closeSignalGame() {
-  clearInterval(signalTimer); signalTimer = null; pendingExplore = false;
-  $("signalModal").classList.remove("show"); $("signalModal").setAttribute("aria-hidden", "true");
-}
-function lockSignal() {
-  if (signalLocked || !pendingExplore) return;
-  signalLocked = true; clearInterval(signalTimer);
-  const distance = Math.abs(signalPosition - 50);
-  const grade = distance <= 8 ? "PERFECT" : distance <= 18 ? "STABLE" : "WEAK";
-  $("gameReadout").textContent = grade === "PERFECT" ? "СИНХРОНИЗАЦИЯ ИДЕАЛЬНА" : grade === "STABLE" ? "СИГНАЛ СТАБИЛИЗИРОВАН" : "СИГНАЛ ЗАФИКСИРОВАН";
-  tg?.HapticFeedback?.impactOccurred(grade === "PERFECT" ? "heavy" : "light");
-  setTimeout(() => { closeSignalGame(); completeExploration(grade); }, 450);
-}
-async function explore() { openSignalGame(); }
-async function completeExploration(grade) {
-  if (busy || !data || Number(data.player?.coins || 0) < 100) return;
-  if (!selectedCollectionId) { status("Сначала выбери сектор экспедиции."); return; }
-  busy = true; status(""); $("result").classList.remove("show"); $("reelWrap").classList.remove("show"); render();
-  try {
-    const before = ownedSet(data);
-    const answer = await api("explore", { collectionId: Number(selectedCollectionId) });
-    const r = find(answer);
-    if (!r) { data = await api("load"); throw Error("Неожиданный ответ сервера: " + JSON.stringify(answer).slice(0, 300)); }
-    data = await api("load");
-    const it = r.item; const dup = r.duplicate ?? before.has(Number(it.id)); const gained = r.fragments_awarded ?? 0;
-    $("signalState").textContent = grade === "PERFECT" ? "СИНХРОНИЗИРОВАН" : "СИГНАЛ ЗАФИКСИРОВАН";
-    await spinRoulette(it);
-    $("resultSymbol").innerHTML = art(it, 130);
-    $("resultRarity").textContent = RU[it.rarity] || it.rarity || "";
-    $("resultRarity").className = "rarity " + (it.rarity || "");
-    $("resultName").textContent = it.name || "Неизвестный объект";
-    $("resultText").textContent = (dup ? "Повторное обнаружение. Фрагменты: +" + gained : "Новый объект добавлен в архив.") + " Оценка синхронизации: " + grade + ".";
-    $("result").classList.add("show");
-    tg?.HapticFeedback?.notificationOccurred("success");
-  } catch (e) { status(e.message); try { data = await api("load"); } catch (_) {} }
-  busy = false; render();
-}
-
-async function claimBonus() {
-  if (actionBusy || !data || isBonusClaimed(data.player || {})) return;
-  actionBusy = true;
-  status("");
-  render();
-
-  try {
-    await api("bonus");
-    data = await api("load");
-    status("Ежедневный бонус +200 Coins получен!");
-    tg.HapticFeedback?.notificationOccurred("success");
-  } catch (e) {
-    status(e.message);
-    try { data = await api("load"); } catch (_) {}
-  }
-
-  actionBusy = false;
-  render();
-}
-
-async function sellItem(itemId) {
-  if (actionBusy || !data) return;
-
-  const item = (data.items || []).find(x => Number(x.id) === Number(itemId));
-  if (!item) return;
-
-  const warn = data.player?.warn_sell !== false;
-  const rare = ["EPIC", "LEGENDARY", "SECRET"].includes(item.rarity);
-
-  const question = warn && rare
-    ? `Вы уверены, что хотите продать редкий предмет «${item.name}»?`
-    : `Продать «${item.name}»?`;
-  if (!confirm(question)) return;
-
-  actionBusy = true;
-  status("");
-  render();
-
-  try {
-    const answer = await api("sell", { itemId: Number(itemId) });
-    data = await api("load");
-    status(`Предмет продан. Получено ${answer.result?.price ?? 0} Coins.`);
-    tg.HapticFeedback?.notificationOccurred("success");
-  } catch (e) {
-    status(e.message);
-    try { data = await api("load"); } catch (_) {}
-  }
-
-  actionBusy = false;
-  render();
-}
-
-async function saveWarningSetting(value) {
-  if (actionBusy || !data) return;
-  actionBusy = true;
-
-  try {
-    await api("settings", { warnSell: value });
-    data = await api("load");
-    status(value ? "Предупреждение о продаже включено." : "Предупреждение о продаже отключено.");
-  } catch (e) {
-    status(e.message);
-    try { data = await api("load"); } catch (_) {}
-  }
-
-  actionBusy = false;
-  render();
-}
-
-$("collections").addEventListener("click", e => {
-  const choose = e.target.closest("[data-select-col]");
-  if (choose && data) {
-    e.stopPropagation();
-    selectedCollectionId = Number(choose.dataset.selectCol);
-    localStorage.setItem("babz_selected_collection", String(selectedCollectionId));
-    const selected = (data.collections || []).find(c => Number(c.id) === selectedCollectionId);
-    open = selectedCollectionId;
-    render();
-    status(`Выбрана коллекция «${selected?.name || ""}». Теперь можно исследовать её на главной.`);
-    tg?.HapticFeedback?.selectionChanged();
-    return;
-  }
-  const c = e.target.closest("[data-col]");
-  if (c && data) { open = open === +c.dataset.col ? null : +c.dataset.col; render(); }
-});
-document.addEventListener("click", e => {
-  if (e.target.closest("[data-go-collections]")) {
-    document.querySelector('[data-page="collections"]').click();
-  }
-});
-$("exploreBtn").addEventListener("click", explore);
-$("lockSignal").addEventListener("click", lockSignal);
-$("cancelSignal").addEventListener("click", closeSignalGame);
-function showExpedition(id) {
-  const collections = data?.collections || [], items = data?.items || [];
-  const collection = collections.find(c => Number(c.id) === Number(id));
-  if (!collection) return;
-  const index = collections.findIndex(c => Number(c.id) === Number(id));
-  const cfg = EXPEDITIONS[index] || {title:collection.name,place:"НЕИЗВЕСТНЫЙ СЕКТОР",desc:"Данные сектора пока отсутствуют."};
-  const owned = ownedSet(data), inv = inventoryMap(data);
-  const all = items.filter(x => Number(x.collection_id) === Number(id));
-  const found = all.filter(x => owned.has(Number(x.id)) && (inv.get(Number(x.id)) ?? 1) > 0).length;
-  const pct = all.length ? Math.round(found / all.length * 100) : 0;
-  const photo = EXPEDITION_PHOTOS[index % EXPEDITION_PHOTOS.length];
-  $("expeditionDetail").innerHTML = `<div class="expedition-detail-art" style="background-image:url('${photo}')"><div class="expedition-detail-kicker">FIELD OPERATION / ${String(index + 1).padStart(2,"0")}</div></div><div class="eyebrow">${cfg.place}</div><h2 class="expedition-detail-title">${esc(cfg.title)}</h2><p class="expedition-detail-desc">${esc(cfg.desc)} Здесь можно обнаружить объекты из коллекции «${esc(collection.name)}». Пройди настройку сигнала, чтобы начать поиск.</p><div class="expedition-detail-meta"><div><b>${all.length}</b><small>ОБЪЕКТОВ В СЕКТОРЕ</small></div><div><b>${found} / ${all.length}</b><small>УЖЕ ОБНАРУЖЕНО</small></div></div><div class="bar"><i style="width:${pct}%"></i></div><div class="detail-actions"><button class="detail-start" id="beginExpedition">НАЧАТЬ ЭКСПЕДИЦИЮ · 100 COINS</button><button class="detail-close" id="closeExpedition">НАЗАД К СЕКТОРАМ</button></div>`;
-  $("expeditionModal").classList.add("show");
-  $("expeditionModal").setAttribute("aria-hidden","false");
-  $("beginExpedition").addEventListener("click", () => {
-    selectedCollectionId = Number(id);
-    localStorage.setItem("babz_selected_collection", String(selectedCollectionId));
-    open = selectedCollectionId; render();
-    closeExpeditionDetail();
-    document.querySelector('[data-page="home"]').click();
-    openSignalGame();
-  });
-  $("closeExpedition").addEventListener("click", closeExpeditionDetail);
-}
-function closeExpeditionDetail() {
-  $("expeditionModal").classList.remove("show");
-  $("expeditionModal").setAttribute("aria-hidden","true");
-}
-$("expeditionList").addEventListener("click", e => {
-  const btn = e.target.closest("[data-expedition]"); if (!btn) return;
-  showExpedition(Number(btn.dataset.expedition));
-  tg?.HapticFeedback?.selectionChanged();
-});
-$("bonusBtn").addEventListener("click", claimBonus);
-$("items").addEventListener("click", e => {
-  const btn = e.target.closest("[data-sell]");
-  if (btn) sellItem(Number(btn.dataset.sell));
-});
-$("warnSell").addEventListener("change", e => saveWarningSetting(e.target.checked));
-$("warnSellProfile").addEventListener("change", e => {
-  $("warnSell").checked = e.target.checked;
-  saveWarningSetting(e.target.checked);
-});
-document.querySelectorAll(".nav-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const page = btn.dataset.page;
-    document.querySelectorAll(".page").forEach(el => el.classList.toggle("active", el.id === "page-" + page));
-    document.querySelectorAll(".nav-btn").forEach(el => el.classList.toggle("active", el === btn));
-    window.scrollTo({top: 0, behavior: "smooth"});
-    tg?.HapticFeedback?.selectionChanged();
-  });
-});
-
-async function start() {
-  tg?.ready(); tg?.expand();
-  if (!tg?.initData) { status("Открой игру через Telegram."); $("playerName").textContent = "Нужен Telegram"; return; }
-  try { data = await api("load"); render(); }
-  catch (e) { status(e.message + ". Закрой игру и открой снова."); }
-}
-start();
-})();
+async function refresh(){const data=await api('load');game=data;render()}
+async function runAction(action,payload,successText){try{const data=await api(action,payload);if(data.unknown)game={...game,unknown:data.unknown};else await refresh();render();if(successText)toast(successText);return data}catch(e){toast(e.message||'Не удалось выполнить действие');throw e}}
+function startTerminal(){if(terminalDone())return;modal(`<span class="pill">СИСТЕМНЫЙ ПРОТОКОЛ 01</span><h2>Восстановление питания</h2><p>Терминал требует резервные детали. Подключить питание и активировать приёмник сигнала?</p><div class="feedback">Затраты: 1 деталь · Награда: 2 детали и 20 XP</div><button class="btn primary" onclick="terminalAction()">ЗАПУСТИТЬ ТЕРМИНАЛ</button> <button class="btn" onclick="closeModal()">ПОЗЖЕ</button>`)}
+async function terminalAction(){try{await runAction('restore_terminal',{},'Терминал восстановлен · +20 XP');closeModal()}catch{}}
+function openSector(id){const x=sectors.find(a=>a.id===id);if(!x)return;const st=progress(id);if(st.status==='locked'){toast('Сначала выполни предыдущее задание');return}const nodes=unknown().nodes.filter(n=>n.sector_id===id).sort((a,b)=>a.sort_order-b.sort_order);modal(`<span class="pill">${x.num} · FIELD OPERATION</span><h2>${x.name}</h2><p>${x.desc}</p><div class="feedback">Маршрут состоит из ${nodes.length} узлов. Запуск расходует энергию. Прогресс экспедиции сохраняется на сервере.</div><div class="node-list">${nodes.map((n)=>`<div class="node ${n.sort_order<=st.current_node?'done':''}"><div class="n">${n.sort_order<=st.current_node?'✓':n.sort_order}</div><div><b>${n.title}</b><small>${n.node_type.toUpperCase()}</small></div></div>`).join('')}</div><button class="btn primary" onclick="beginSector('${id}')">${st.status==='active'?'ПРОДОЛЖИТЬ ЭКСПЕДИЦИЮ':'НАЧАТЬ ЭКСПЕДИЦИЮ'}</button> <button class="btn" onclick="closeModal()">ЗАКРЫТЬ</button>`)}
+async function beginSector(id){try{await runAction('start_sector',{sectorId:id});activeSector=id;closeModal();await nextNode()}catch{}}
+const nodeViews={
+ echo_gate:{tag:'FIELD SCAN / 01',title:'Входной шлюз',desc:'Перед тобой аварийная дверь. Сканер фиксирует остаточное питание. Как поступить?',choices:[['Подать резервную энергию','reserve_energy'],['Вручную открыть аварийный контур','manual_bypass']]},
+ echo_log:{tag:'ANALYSIS / 02',title:'Журнал оператора',desc:'В терминале сохранился фрагмент журнала. Как обработать запись?',choices:[['Декодировать сигнал','decode_signal'],['Сохранить энергетический след','save_trace']]},
+ echo_transmitter:{tag:'SIGNAL SYNC / 03',title:'Передатчик',desc:'Ретранслятор повторяет три импульса. Выбери правильную последовательность.',choices:[['Короткий — длинный — короткий','short_long_short'],['Длинный — короткий — длинный','long_short_long'],['Три коротких','short_short_short']]},
+ rift_entry:{tag:'FIELD SCAN / 01',title:'Спуск в разлом',desc:'Сканер обнаруживает нестабильную кристаллическую структуру. Как спуститься?',choices:[['Осторожный спуск','careful_descent'],['Спуск с усилением','powered_descent']]},
+ rift_crystal:{tag:'RESONANCE / 02',title:'Кристаллический узел',desc:'Найди резонансную частоту для синхронизации кристалла.',choices:[['Низкая — высокая — низкая','low_high_low'],['Высокая — низкая — высокая','high_low_high']]},
+ rift_heart:{tag:'CORE ACCESS / 03',title:'Сердце разлома',desc:'Обнаружен образец неизвестной формы жизни. Выбери протокол.',choices:[['Изолировать образец','contain_sample'],['Сканировать образец','scan_sample']]}
+};
+async function nextNode(){const st=progress(activeSector);const nodes=unknown().nodes.filter(n=>n.sector_id===activeSector).sort((a,b)=>a.sort_order-b.sort_order);if(st.current_node>=nodes.length){closeModal();render();toast('Узлы сектора пройдены');return}const n=nodes[st.current_node];if(n.node_type==='boss'){startBoss();return}const v=nodeViews[n.id];if(!v){toast('Описание узла пока недоступно');return}modal(`<span class="pill">${sectors.find(x=>x.id===activeSector).num} · ${v.tag}</span><h2>${v.title}</h2><p>${v.desc}</p><div class="feedback">Узел ${n.sort_order} из ${nodes.length} · выбор сохраняется на сервере.</div>${v.choices.map(([label,key])=>`<button class="choice" onclick="nodeChoice('${n.id}','${key}')">${label} →</button>`).join('')}<button class="btn" onclick="closeModal()">ЗАКРЫТЬ</button>`)}
+async function nodeChoice(nodeId,choice){try{const data=await api('complete_node',{nodeId,choice});if(data.unknown)game={...game,unknown:data.unknown};else await refresh();render();await nextNode()}catch{}}
+const bossPhases=[
+ {title:'Фаза I — Сигнальный код',desc:'Страж повторяет импульс. Выбери правильную последовательность.',opts:[['Короткий — длинный — короткий','short_long_short'],['Длинный — короткий — длинный','long_short_long'],['Три коротких','three_short']]},
+ {title:'Фаза II — Энергетический контур',desc:'Три узла питают защиту. Отключи нестабильный узел.',opts:[['Отключить центральный узел','center_node'],['Отключить узел с красным индикатором','red_node'],['Отключить все узлы','all_nodes']]},
+ {title:'Фаза III — Тактическое решение',desc:'Страж открыл ядро. Выбери способ безопасного завершения.',opts:[['Стабилизировать ядро и извлечь ключ','stabilize_core'],['Атаковать защитный корпус','attack_shell'],['Перезапустить все системы','restart_systems']]}
+];
+function startBoss(){if(progress('rift').status!=='active'||progress('rift').current_node<3){toast('Сначала пройди узлы глубинного разлома');return}bossPhase()}
+function bossPhase(){const phase=unknown().chapter?.boss_phase||0;if(phase>=3||bossDone()){toast('Страж уже побеждён');return}const p=bossPhases[phase];modal(`<span class="pill">BOSS ENCOUNTER / ECHO SENTINEL</span><h2>${p.title}</h2><p>${p.desc}</p><div class="bossbar"><i style="width:${100-phase*33.33}%"></i></div><div class="small">ЗАЩИТА СТРАЖА · ${3-phase} ФАЗЫ ОСТАЛОСЬ</div>${p.opts.map(([label,key])=>`<button class="choice" onclick="bossChoice(${phase+1},'${key}')">${label} →</button>`).join('')}`)}
+async function bossChoice(phase,choice){try{const data=await api('boss_phase',{sectorId:'rift',phase,choice});if(data.result?.success===false){game={...game,unknown:data.unknown||unknown()};await refresh();modal(`<span class="pill">СИСТЕМА ПРЕДУПРЕЖДЕНИЯ</span><h2>Защита активирована</h2><p>Выбор не сработал. Страж усилил защиту, но текущая фаза не сброшена.</p><div class="feedback bad">Потеряно 1 энергии.</div><button class="btn primary" onclick="bossPhase()">ПОВТОРИТЬ ПОПЫТКУ</button>`);return}if(data.unknown)game={...game,unknown:data.unknown};else await refresh();render();if(data.result?.bossDefeated){closeModal();toast('Страж побеждён · Ядро «Эхо» получено')}else bossPhase()}catch{}}
+async function resetDemo(){toast('Серверный прогресс нельзя сбросить из прототипа')}
+async function boot(){if(tg){tg.ready();tg.expand()}try{await refresh();document.getElementById('pilot').textContent='PILOT · '+String(tg?.initDataUnsafe?.user?.id||'001').slice(-4); }catch(e){modal(`<span class="pill">CONNECTION ERROR</span><h2>Нет связи со станцией</h2><p>${String(e.message||'Не удалось загрузить прогресс')}. Открой игру через Telegram и проверь публикацию API.</p><button class="btn primary" onclick="boot()">ПОВТОРИТЬ ПОДКЛЮЧЕНИЕ</button>`);}}
+boot();
 </script></body></html>
