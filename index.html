@@ -28,8 +28,8 @@ const objects=[
  {id:'core',name:'Ядро «Эхо»',cat:'АРТЕФАКТЫ',glyph:'◈',rarity:'LEGENDARY'}
 ];
 const missions=[
- {id:'restore_terminal',title:'Запустить главный терминал',desc:'Восстановить питание исследовательской станции.',reward:'+2 детали · +20 XP',type:'terminal'},
- {id:'explore_echo',title:'Экспедиция: станция «Эхо»',desc:'Исследовать ретранслятор и восстановить журнал оператора.',reward:'Данные · артефакт · +40 XP',type:'sector'},
+ {id:'restore_terminal',title:'Кто здесь?',desc:'Разбудить аварийный контур и принять первый сигнал.',reward:'+2 детали · +20 XP',type:'terminal'},
+ {id:'explore_echo',title:'Последняя запись',desc:'Добраться до журнала экипажа и восстановить повреждённое сообщение.',reward:'Данные · запись экипажа · +40 XP',type:'sector'},
  {id:'explore_rift',title:'Экспедиция: глубинный разлом',desc:'Изучить кристаллическую сеть и найти резонатор.',reward:'Осколки · кристалл · +50 XP',type:'sector'},
  {id:'defeat_sentinel',title:'Протокол: Страж сигнала',desc:'Преодолеть защиту ядра и раскрыть источник сигнала.',reward:'Ядро «Эхо» · +100 XP',type:'boss'}
 ];
@@ -72,19 +72,64 @@ function render(){
 }
 async function refresh(){const data=await api('load');game=data;render()}
 async function runAction(action,payload,successText){try{const data=await api(action,payload);if(data.unknown)game={...game,unknown:data.unknown};else await refresh();render();if(successText)toast(successText);return data}catch(e){toast(e.message||'Не удалось выполнить действие');throw e}}
-function startTerminal(){if(terminalDone())return;modal(`<span class="pill">СИСТЕМНЫЙ ПРОТОКОЛ 01</span><h2>Восстановление питания</h2><p>Терминал требует резервные детали. Подключить питание и активировать приёмник сигнала?</p><div class="feedback">Затраты: 1 деталь · Награда: 2 детали и 20 XP</div><button class="btn primary" onclick="terminalAction()">ЗАПУСТИТЬ ТЕРМИНАЛ</button> <button class="btn" onclick="closeModal()">ПОЗЖЕ</button>`)}
+let terminalPuzzleStep=0;
+const terminalParts=[
+ {id:'receiver',glyph:'⌁',name:'Приёмник сигнала'},
+ {id:'relay',glyph:'ϟ',name:'Резервное реле'},
+ {id:'stabilizer',glyph:'◈',name:'Стабилизатор'}
+];
+const terminalOrder=['relay','stabilizer','receiver'];
+function startTerminal(){
+ if(terminalDone())return;
+ terminalPuzzleStep=0;
+ terminalScene();
+}
+function terminalScene(){
+ const step=terminalPuzzleStep;
+ const hints=[
+  'На панели осталась инструкция: сначала подать резервное питание.',
+  'Реле запущено. Теперь нужно стабилизировать напряжение.',
+  'Напряжение стабильно. Осталось подключить приёмник сигнала.'
+ ];
+ modal(`<span class="pill">АВАРИЙНЫЙ ПРОТОКОЛ / 01</span><h2>Кто здесь?</h2><p>Ты находишься в главном отсеке. Свет аварийных ламп мигает, а терминал повторяет один и тот же запрос: «Оператор, подтвердите присутствие».</p><div class="feedback">${hints[step]}</div><div class="row" style="margin:12px 0"><b>Восстановление контура</b><span class="small">ШАГ ${step+1} / 3</span></div><div class="progress"><i style="width:${step/3*100}%"></i></div>${terminalParts.map(x=>`<button class="choice" onclick="terminalPick('${x.id}')">${x.glyph} &nbsp; ${x.name} →</button>`).join('')}<button class="btn" onclick="closeModal()">ОТЛОЖИТЬ</button>`);
+}
+function terminalPick(id){
+ if(id!==terminalOrder[terminalPuzzleStep]){terminalPuzzleStep=0;toast('Неверная последовательность. Контур сброшен.');terminalScene();return;}
+ terminalPuzzleStep++;
+ if(terminalPuzzleStep>=terminalOrder.length){modal(`<span class="pill">POWER RESTORED</span><h2>Станция отвечает</h2><p>Питание восстановлено. Терминал активен, а приёмник поймал слабый сигнал из сектора «Эхо».</p><div class="feedback">Входящий пакет: 3 импульса · Источник не определён.</div><button class="btn primary" onclick="terminalAction()">ПРИНЯТЬ СИГНАЛ</button>`);return;}
+ terminalScene();
+}
 async function terminalAction(){try{await runAction('restore_terminal',{},'Терминал восстановлен · +20 XP');closeModal()}catch{}}
 function openSector(id){const x=sectors.find(a=>a.id===id);if(!x)return;const st=progress(id);if(st.status==='locked'){toast('Сначала выполни предыдущее задание');return}const nodes=unknown().nodes.filter(n=>n.sector_id===id).sort((a,b)=>a.sort_order-b.sort_order);modal(`<span class="pill">${x.num} · FIELD OPERATION</span><h2>${x.name}</h2><p>${x.desc}</p><div class="feedback">Маршрут состоит из ${nodes.length} узлов. Запуск расходует энергию. Прогресс экспедиции сохраняется на сервере.</div><div class="node-list">${nodes.map((n)=>`<div class="node ${n.sort_order<=st.current_node?'done':''}"><div class="n">${n.sort_order<=st.current_node?'✓':n.sort_order}</div><div><b>${n.title}</b><small>${n.node_type.toUpperCase()}</small></div></div>`).join('')}</div><button class="btn primary" onclick="beginSector('${id}')">${st.status==='active'?'ПРОДОЛЖИТЬ ЭКСПЕДИЦИЮ':'НАЧАТЬ ЭКСПЕДИЦИЮ'}</button> <button class="btn" onclick="closeModal()">ЗАКРЫТЬ</button>`)}
 async function beginSector(id){try{await runAction('start_sector',{sectorId:id});activeSector=id;closeModal();await nextNode()}catch{}}
 const nodeViews={
  echo_gate:{tag:'FIELD SCAN / 01',title:'Входной шлюз',desc:'Перед тобой аварийная дверь. Сканер фиксирует остаточное питание. Как поступить?',choices:[['Подать резервную энергию','reserve_energy'],['Вручную открыть аварийный контур','manual_bypass']]},
- echo_log:{tag:'ANALYSIS / 02',title:'Журнал оператора',desc:'В терминале сохранился фрагмент журнала. Как обработать запись?',choices:[['Декодировать сигнал','decode_signal'],['Сохранить энергетический след','save_trace']]},
+ echo_log:{tag:'CREW LOG / 02',title:'Последняя запись',desc:'Терминал находит повреждённый журнал дежурного. Три фрагмента перемешаны. Восстанови порядок, чтобы прослушать сообщение.',choices:[['Декодировать восстановленную запись','decode_signal'],['Сохранить только энергетический след','save_trace']]},
  echo_transmitter:{tag:'SIGNAL SYNC / 03',title:'Передатчик',desc:'Ретранслятор повторяет три импульса. Выбери правильную последовательность.',choices:[['Короткий — длинный — короткий','short_long_short'],['Длинный — короткий — длинный','long_short_long'],['Три коротких','short_short_short']]},
  rift_entry:{tag:'FIELD SCAN / 01',title:'Спуск в разлом',desc:'Сканер обнаруживает нестабильную кристаллическую структуру. Как спуститься?',choices:[['Осторожный спуск','careful_descent'],['Спуск с усилением','powered_descent']]},
  rift_crystal:{tag:'RESONANCE / 02',title:'Кристаллический узел',desc:'Найди резонансную частоту для синхронизации кристалла.',choices:[['Низкая — высокая — низкая','low_high_low'],['Высокая — низкая — высокая','high_low_high']]},
  rift_heart:{tag:'CORE ACCESS / 03',title:'Сердце разлома',desc:'Обнаружен образец неизвестной формы жизни. Выбери протокол.',choices:[['Изолировать образец','contain_sample'],['Сканировать образец','scan_sample']]}
 };
-async function nextNode(){const st=progress(activeSector);const nodes=unknown().nodes.filter(n=>n.sector_id===activeSector).sort((a,b)=>a.sort_order-b.sort_order);if(st.current_node>=nodes.length){closeModal();render();toast('Узлы сектора пройдены');return}const n=nodes[st.current_node];if(n.node_type==='boss'){startBoss();return}const v=nodeViews[n.id];if(!v){toast('Описание узла пока недоступно');return}modal(`<span class="pill">${sectors.find(x=>x.id===activeSector).num} · ${v.tag}</span><h2>${v.title}</h2><p>${v.desc}</p><div class="feedback">Узел ${n.sort_order} из ${nodes.length} · выбор сохраняется на сервере.</div>${v.choices.map(([label,key])=>`<button class="choice" onclick="nodeChoice('${n.id}','${key}')">${label} →</button>`).join('')}<button class="btn" onclick="closeModal()">ЗАКРЫТЬ</button>`)}
+let logPuzzleStep=0;
+const logFragments=[
+ {id:'warning',label:'«...не отвечайте на сигнал...»'},
+ {id:'identity',label:'«...если это слышит оператор...»'},
+ {id:'date',label:'«...последняя смена: 17 лет назад...»'}
+];
+const logOrder=['identity','date','warning'];
+function startLogPuzzle(nodeId){logPuzzleStep=0;showLogPuzzle(nodeId);}
+function showLogPuzzle(nodeId){
+ const step=logPuzzleStep;
+ const clue=['Первый фрагмент должен объяснить, к кому обращается запись.','Теперь восстанови отметку времени.','Последним идёт предупреждение дежурного.'];
+ modal(`<span class="pill">DATA RECOVERY / CREW LOG</span><h2>Последняя запись</h2><p>Голосовой журнал повреждён. На экране остались три обрывка текста. Собери их в правильном порядке.</p><div class="feedback">${clue[step]}</div><div class="row"><b>Восстановление записи</b><span class="small">${step+1} / 3</span></div><div class="progress"><i style="width:${step/3*100}%"></i></div>${logFragments.map(f=>`<button class="choice" onclick="logFragmentPick('${nodeId}','${f.id}')">${f.label} →</button>`).join('')}<button class="btn" onclick="closeModal()">ЗАКРЫТЬ</button>`);
+}
+function logFragmentPick(nodeId,id){
+ if(id!==logOrder[logPuzzleStep]){logPuzzleStep=0;toast('Порядок не совпадает. Фрагменты перемешаны снова.');showLogPuzzle(nodeId);return;}
+ logPuzzleStep++;
+ if(logPuzzleStep<3){showLogPuzzle(nodeId);return;}
+ modal(`<span class="pill">AUDIO RECOVERED / 72%</span><h2>Сообщение восстановлено</h2><p>«Если кто-нибудь принимает этот сигнал — не открывайте ядро. Оно запоминает тех, кто к нему прикасается».</p><div class="feedback">Источник записи: старший оператор станции «Эхо». Дата: 17 лет назад.</div><button class="btn primary" onclick="nodeChoice('${nodeId}','decode_signal')">СОХРАНИТЬ ЗАПИСЬ И ПРОДОЛЖИТЬ</button>`);
+}
+async function nextNode(){const st=progress(activeSector);const nodes=unknown().nodes.filter(n=>n.sector_id===activeSector).sort((a,b)=>a.sort_order-b.sort_order);if(st.current_node>=nodes.length){closeModal();render();toast('Узлы сектора пройдены');return}const n=nodes[st.current_node];if(n.node_type==='boss'){startBoss();return}const v=nodeViews[n.id];if(!v){toast('Описание узла пока недоступно');return}if(n.id==='echo_log'){startLogPuzzle(n.id);return}modal(`<span class="pill">${sectors.find(x=>x.id===activeSector).num} · ${v.tag}</span><h2>${v.title}</h2><p>${v.desc}</p><div class="feedback">Узел ${n.sort_order} из ${nodes.length} · выбор сохраняется на сервере.</div>${v.choices.map(([label,key])=>`<button class="choice" onclick="nodeChoice('${n.id}','${key}')">${label} →</button>`).join('')}<button class="btn" onclick="closeModal()">ЗАКРЫТЬ</button>`)}
 async function nodeChoice(nodeId,choice){try{const data=await api('complete_node',{nodeId,choice});if(data.unknown)game={...game,unknown:data.unknown};else await refresh();render();await nextNode()}catch{}}
 const bossPhases=[
  {title:'Фаза I — Сигнальный код',desc:'Страж повторяет импульс. Выбери правильную последовательность.',opts:[['Короткий — длинный — короткий','short_long_short'],['Длинный — короткий — длинный','long_short_long'],['Три коротких','three_short']]},
