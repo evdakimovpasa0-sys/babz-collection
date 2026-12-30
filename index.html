@@ -57,12 +57,16 @@ body{padding-bottom:92px}
 @media(min-width:520px){.bottom-nav{padding-bottom:12px}}
 @media(max-width:390px){.stats{grid-template-columns:repeat(2,1fr)}}
 
+
+/* EXPEDITION STATION / integrated gameplay layer */
+.expedition-grid{display:grid;gap:12px}.expedition-card{position:relative;overflow:hidden;text-align:left;border:1px solid #303642;border-radius:18px;padding:0;background:#12161e;color:var(--white);width:100%}.expedition-art{height:116px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,#394454 0,#1b2430 32%,#10141b 75%)}.expedition-art:before,.expedition-art:after{content:"";position:absolute;border:1px solid #b8d2ff30;border-radius:50%;width:145px;height:145px;transform:rotateX(68deg)}.expedition-art:after{width:205px;height:205px}.expedition-glyph{font-size:48px;color:#d9ff57;text-shadow:0 0 25px #d9ff5790;z-index:1}.expedition-copy{padding:14px}.expedition-copy b{font-size:14px;display:block}.expedition-copy p{font-size:11px;line-height:1.45;color:#9da5b3;margin:6px 0 10px}.expedition-foot{display:flex;align-items:center;justify-content:space-between;font-size:9px;color:#aab1bd;letter-spacing:1px}.expedition-tag{color:var(--accent);font-weight:800}.station-kicker{display:flex;justify-content:space-between;align-items:center;color:#8f98a6;font-size:9px;letter-spacing:1.7px;margin:0 0 8px}.station-line{height:1px;background:linear-gradient(90deg,#d9ff5780,transparent);margin:14px 0}.scan-panel{margin:14px 0 0;padding:12px;border:1px solid #303946;border-radius:14px;background:#0d1118;text-align:left}.scan-panel-top{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.5px;color:#98a2b0}.scan-meter{height:5px;background:#252d39;border-radius:9px;overflow:hidden;margin-top:10px}.scan-meter i{display:block;width:34%;height:100%;background:var(--accent);box-shadow:0 0 12px #d9ff57;animation:scan 2.4s ease-in-out infinite alternate}@keyframes scan{from{width:18%}to{width:92%}}.modal{display:none;position:fixed;inset:0;z-index:50;background:#05070beF;backdrop-filter:blur(14px);padding:20px;align-items:center;justify-content:center}.modal.show{display:flex}.modal-box{width:min(440px,100%);border:1px solid #3b4655;border-radius:22px;background:linear-gradient(155deg,#1a202b,#0d1016 72%);padding:20px;box-shadow:0 25px 90px #000b}.game-eyebrow{text-align:center;color:#9da8b7;font-size:9px;letter-spacing:2px}.game-title{text-align:center;font-size:23px;letter-spacing:-.7px;margin:8px 0}.game-desc{text-align:center;color:#9da5b3;font-size:12px;line-height:1.5;margin:0 0 20px}.frequency{height:94px;position:relative;border:1px solid #384250;border-radius:13px;background:repeating-linear-gradient(90deg,#151b24 0 18px,#1b222d 18px 19px);overflow:hidden}.frequency:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#d9ff5710 50%,transparent 52%)}.target-zone{position:absolute;left:40%;width:20%;top:0;bottom:0;background:#d9ff5718;border-left:1px solid #d9ff57;border-right:1px solid #d9ff57}.signal-dot{position:absolute;left:0;top:50%;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 14px #d9ff57,0 0 28px #d9ff57;transform:translate(-50%,-50%)}.frequency-labels{display:flex;justify-content:space-between;color:#697483;font-size:9px;margin:7px 2px 15px}.game-readout{text-align:center;color:var(--accent);font-size:11px;letter-spacing:1.5px;margin:10px 0 15px;min-height:16px}.game-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.game-actions button{border-radius:11px;padding:13px 8px;font-size:11px;font-weight:850}.lock-btn{border:0;background:var(--accent);color:#10130a}.cancel-btn{border:1px solid #3a424e;background:#202630;color:#d5d9e0}.result-grade{display:inline-block;margin-top:10px;padding:6px 9px;border-radius:7px;background:#d9ff5715;color:var(--accent);font-size:9px;letter-spacing:1.2px;font-weight:850}.result-detail{margin-top:10px!important}.collection-progress-note{font-size:10px;color:#929baa;margin-top:5px}.nav-inner{grid-template-columns:repeat(5,1fr)}.nav-btn{font-size:8px}
+
 </style></head><body><main class="app">
 <header class="top"><div><div class="brand">babz<span>.</span></div><div class="tag">COLLECTION</div></div><div class="profile-pill" id="playerName">Загрузка…</div></header>
 <section class="page active" id="page-home">
-<div class="eyebrow">UNKNOWN ARCHIVE / 001</div><h1>Всё скрывает<br>что-то.</h1><p class="sub">Исследуй неизвестное. Находи редкости. Собирай свою коллекцию.</p>
-<section class="hero"><div class="eyebrow center">ИССЛЕДОВАНИЕ</div><div class="orb"><span>⌁</span></div><div class="center"><div style="font-size:14px;font-weight:750">Неизвестный сигнал</div><div class="muted" style="margin-top:5px">Что скрывается за ним?</div><div id="selectedCollectionBox" class="selected-collection"><div class="selected-collection-info"><b>Коллекция не выбрана</b><small>Выбери коллекцию перед исследованием</small></div><button class="change-collection" data-go-collections>ВЫБРАТЬ</button></div><div class="reel-wrap" id="reelWrap"><div class="reel-label">ОБРАБОТКА НЕИЗВЕСТНОГО СИГНАЛА</div><div class="reel-window"><div class="reel-track" id="reelTrack"></div><div class="reel-pointer"></div></div><div class="reel-hint" id="reelHint">Определяем объект…</div></div>
-<button class="primary" id="exploreBtn" disabled>ЗАГРУЗИТЬ АРХИВ…</button><div class="small-note" id="remainingText">Стоимость исследования: 100 Coins</div></div>
+<div class="eyebrow">RESEARCH STATION / 001</div><h1>Сигнал найден.<br>Источник неизвестен.</h1><p class="sub">Выбирай направление экспедиции, синхронизируйся с сигналом и обнаруживай неизвестные объекты.</p>
+<section class="hero"><div class="station-kicker"><span>ВХОДЯЩИЙ СИГНАЛ</span><span id="signalState">НЕ СИНХРОНИЗИРОВАН</span></div><div class="eyebrow center">ИССЛЕДОВАТЕЛЬСКАЯ СТАНЦИЯ</div><div class="orb"><span>⌁</span></div><div class="center"><div style="font-size:14px;font-weight:750">Неизвестный сигнал</div><div class="muted" style="margin-top:5px">Сектор ожидает исследования</div><div class="scan-panel"><div class="scan-panel-top"><span>АНАЛИЗ ЧАСТОТЫ</span><span>LIVE / 01</span></div><div class="scan-meter"><i></i></div></div><div id="selectedCollectionBox" class="selected-collection"><div class="selected-collection-info"><b>Коллекция не выбрана</b><small>Выбери коллекцию перед исследованием</small></div><button class="change-collection" data-go-collections>ВЫБРАТЬ</button></div><div class="reel-wrap" id="reelWrap"><div class="reel-label">ОБРАБОТКА НЕИЗВЕСТНОГО СИГНАЛА</div><div class="reel-window"><div class="reel-track" id="reelTrack"></div><div class="reel-pointer"></div></div><div class="reel-hint" id="reelHint">Определяем объект…</div></div>
+<button class="primary" id="exploreBtn" disabled>ЗАГРУЗИТЬ АРХИВ…</button><div class="small-note" id="remainingText">Экспедиция: 100 Coins · Синхронизация сигнала перед открытием</div></div>
 
 <div class="result" id="result"><div class="eyebrow">ОБНАРУЖЕН ОБЪЕКТ</div><div class="symbol" id="resultSymbol">✧</div><div class="rarity" id="resultRarity">COMMON</div><h3 id="resultName">Название предмета</h3><p id="resultText"></p></div></section>
 <div class="status" id="status"></div>
@@ -83,8 +87,13 @@ body{padding-bottom:92px}
 <div class="collection-list" id="collections"><div class="empty">Загружаем коллекции…</div></div>
 </section>
 
+<section class="page" id="page-expeditions">
+<div class="eyebrow">FIELD OPERATIONS / 004</div><h2 class="page-title">Экспедиции</h2><p class="page-sub">Выбирай сектор для исследования. Каждая экспедиция связана с отдельной коллекцией находок.</p>
+<div class="expedition-grid" id="expeditionList"><div class="empty">Загружаем доступные сектора…</div></div>
+</section>
+
 <section class="page" id="page-profile">
-<div class="eyebrow">PLAYER DATA / 004</div><h2 class="page-title">Профиль</h2><p class="page-sub">Твой прогресс в babz. COLLECTION.</p>
+<div class="eyebrow">PLAYER DATA / 005</div><h2 class="page-title">Профиль</h2><p class="page-sub">Твой прогресс в babz. COLLECTION.</p>
 <div class="profile-card"><div class="eyebrow">ТЕКУЩИЙ УРОВЕНЬ</div><div class="profile-level">LVL <span id="profileLevel">1</span></div><div class="profile-xpbar"><i id="profileXpBar"></i></div><div class="muted" id="profileXpText">0 / 100 XP до следующего уровня</div></div>
 <div class="profile-grid"><div class="stat"><b id="profileCoins">0</b><span>COINS</span></div><div class="stat"><b id="profileXp">0</b><span>ОПЫТ XP</span></div><div class="stat"><b id="profileFragments">0</b><span>ФРАГМЕНТЫ</span></div><div class="stat"><b id="profileItems">0</b><span>НАЙДЕНО ПРЕДМЕТОВ</span></div></div>
 <div class="section-head"><h2>Настройки</h2></div>
@@ -97,8 +106,10 @@ body{padding-bottom:92px}
 <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
 <button class="nav-btn" data-page="inventory"><span class="nav-icon">▣</span>Инвентарь</button>
 <button class="nav-btn" data-page="collections"><span class="nav-icon">◈</span>Коллекции</button>
+<button class="nav-btn" data-page="expeditions"><span class="nav-icon">⌖</span>Экспедиции</button>
 <button class="nav-btn" data-page="profile"><span class="nav-icon">◉</span>Профиль</button>
 </div></nav>
+<div class="modal" id="signalModal" aria-hidden="true"><div class="modal-box"><div class="game-eyebrow">МИНИ-ИГРА / SIGNAL LOCK</div><h2 class="game-title">Поймай сигнал</h2><p class="game-desc">Останови маркер внутри светящейся зоны. Чем точнее синхронизация, тем выше оценка исследования.</p><div class="frequency"><div class="target-zone"></div><div class="signal-dot" id="signalDot"></div></div><div class="frequency-labels"><span>LOW</span><span>FREQUENCY</span><span>HIGH</span></div><div class="game-readout" id="gameReadout">МАРКЕР ДВИЖЕТСЯ — ЖДИ МОМЕНТ</div><div class="game-actions"><button class="lock-btn" id="lockSignal">ЗАФИКСИРОВАТЬ</button><button class="cancel-btn" id="cancelSignal">ОТМЕНА</button></div></div></div>
 <script>
 (() => {
 const API_URL = "https://xrhupsqupuwjramwmkac.supabase.co/functions/v1/api";
@@ -106,6 +117,13 @@ const tg = window.Telegram?.WebApp;
 const $ = id => document.getElementById(id);
 const COLS = ["Сигналы","Артефакты","Кристаллы","Организмы","Реликты будущего"];
 const ICONS = ["⌁","◈","✧","◉","⟡"];
+const EXPEDITIONS = [
+  {title:"Станция «Эхо»",place:"СИГНАЛЬНЫЙ УЗЕЛ",desc:"Заброшенный ретранслятор продолжает передавать неизвестные импульсы.",glyph:"⌁",tone:"#273b45"},
+  {title:"Хранилище №07",place:"ЗАКРЫТЫЙ ОБЪЕКТ",desc:"Внутри обнаружены предметы неизвестного назначения и происхождения.",glyph:"◈",tone:"#3b3048"},
+  {title:"Глубинный разлом",place:"ГЕОЛОГИЧЕСКИЙ СЕКТОР",desc:"Под поверхностью зафиксированы кристаллические структуры с необычным свечением.",glyph:"✧",tone:"#263b4a"},
+  {title:"Зона биосигнала",place:"НЕИЗУЧЕННАЯ СРЕДА",desc:"Датчики фиксируют движение организмов, не внесённых ни в один каталог.",glyph:"◉",tone:"#2c4035"},
+  {title:"Реликтовый комплекс",place:"СЕКТОР ВНЕ КАРТЫ",desc:"Следы неизвестной технологии и объекты, которые не должны существовать.",glyph:"⟡",tone:"#44352a"}
+];
 const RU = {COMMON:"ОБЫЧНЫЙ",UNCOMMON:"НЕОБЫЧНЫЙ",RARE:"РЕДКИЙ",EPIC:"ЭПИЧЕСКИЙ",LEGENDARY:"ЛЕГЕНДАРНЫЙ",SECRET:"СЕКРЕТНЫЙ"};
 // рисунки предметов: B объём, L светлые линии, D тёмные детали
 const P = d => `<path d="${d}" fill="B"/>`, K = d => `<path d="${d}" fill="D"/>`,
@@ -153,6 +171,7 @@ function art(it, size, have = true) {
 }
 let data = null, busy = false, open = null, actionBusy = false;
 let selectedCollectionId = Number(localStorage.getItem("babz_selected_collection") || 0) || null;
+let signalTimer = null, signalPosition = 0, signalDirection = 1, signalLocked = false, pendingExplore = false;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const ownedSet = d => new Set((d.owned || []).map(x => Number(x?.item_id ?? x)));
 const status = t => { $("status").textContent = t || ""; $("status").classList.toggle("show", !!t); };
@@ -218,6 +237,16 @@ function render() {
       <div class="collection-actions"><button class="choose-btn${isSelected ? " chosen" : ""}" data-select-col="${id}">${isSelected ? "ВЫБРАНА" : "ВЫБРАТЬ"}</button><span class="muted">${open === id ? "▲" : "▼"}</span></div></div>` +
       (open === id ? `<div class="items">${all.map(x => card(x, owned.has(Number(x.id)) && (inventory.get(Number(x.id)) ?? 1) > 0, inventory.get(Number(x.id)) ?? 0, false)).join("")}</div>` : "");
   }).join("") || '<div class="empty">Коллекции пока не добавлены.</div>';
+
+  const expRoot = $("expeditionList");
+  if (expRoot) expRoot.innerHTML = collections.map((c, i) => {
+    const cfg = EXPEDITIONS[i] || {title:"Неизвестный сектор",place:"СЕКТОР",desc:"Данные сектора пока отсутствуют.",glyph:"⌖",tone:"#29313d"};
+    const all = items.filter(x => Number(x.collection_id) === Number(c.id));
+    const n = all.filter(x => owned.has(Number(x.id)) && (inventory.get(Number(x.id)) ?? 1) > 0).length;
+    const pct = all.length ? Math.round(n / all.length * 100) : 0;
+    const chosen = Number(c.id) === Number(selectedCollectionId);
+    return `<button class="expedition-card" data-expedition="${Number(c.id)}"><div class="expedition-art" style="background:radial-gradient(circle at 50% 45%,${cfg.tone},#10141b 75%)"><span class="expedition-glyph">${cfg.glyph}</span></div><div class="expedition-copy"><div class="expedition-foot"><span>${cfg.place}</span><span class="expedition-tag">${chosen ? "ВЫБРАНО" : "ДОСТУПНА"}</span></div><b>${cfg.title}</b><p>${cfg.desc}</p><div class="expedition-foot"><span>АРХИВ: ${n}/${all.length}</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div></button>`;
+  }).join("") || '<div class="empty">Экспедиции пока недоступны.</div>';
 
   const coins = Number(p.coins || 0);
   $("remainingText").textContent = "Стоимость исследования: 100 Coins";
@@ -290,48 +319,59 @@ async function spinRoulette(winner) {
   $("reelHint").textContent = "Объект обнаружен";
 }
 
-async function explore() {
+function openSignalGame() {
+  if (busy || !data || Number(data.player?.coins || 0) < 100 || !selectedCollectionId) return;
+  pendingExplore = true; signalLocked = false; signalPosition = 0; signalDirection = 1;
+  $("gameReadout").textContent = "МАРКЕР ДВИЖЕТСЯ — ЖДИ МОМЕНТ";
+  $("signalModal").classList.add("show");
+  $("signalModal").setAttribute("aria-hidden", "false");
+  const dot = $("signalDot");
+  clearInterval(signalTimer);
+  signalTimer = setInterval(() => {
+    if (signalLocked) return;
+    signalPosition += signalDirection * 2.15;
+    if (signalPosition >= 100) { signalPosition = 100; signalDirection = -1; }
+    if (signalPosition <= 0) { signalPosition = 0; signalDirection = 1; }
+    dot.style.left = signalPosition + "%";
+  }, 24);
+  tg?.HapticFeedback?.selectionChanged();
+}
+function closeSignalGame() {
+  clearInterval(signalTimer); signalTimer = null; pendingExplore = false;
+  $("signalModal").classList.remove("show"); $("signalModal").setAttribute("aria-hidden", "true");
+}
+function lockSignal() {
+  if (signalLocked || !pendingExplore) return;
+  signalLocked = true; clearInterval(signalTimer);
+  const distance = Math.abs(signalPosition - 50);
+  const grade = distance <= 8 ? "PERFECT" : distance <= 18 ? "STABLE" : "WEAK";
+  $("gameReadout").textContent = grade === "PERFECT" ? "СИНХРОНИЗАЦИЯ ИДЕАЛЬНА" : grade === "STABLE" ? "СИГНАЛ СТАБИЛИЗИРОВАН" : "СИГНАЛ ЗАФИКСИРОВАН";
+  tg?.HapticFeedback?.impactOccurred(grade === "PERFECT" ? "heavy" : "light");
+  setTimeout(() => { closeSignalGame(); completeExploration(grade); }, 450);
+}
+async function explore() { openSignalGame(); }
+async function completeExploration(grade) {
   if (busy || !data || Number(data.player?.coins || 0) < 100) return;
-  if (!selectedCollectionId) { status("Сначала выбери коллекцию для исследования."); return; }
-  busy = true;
-  status("");
-  $("result").classList.remove("show");
-  $("reelWrap").classList.remove("show");
-  render();
-
+  if (!selectedCollectionId) { status("Сначала выбери сектор экспедиции."); return; }
+  busy = true; status(""); $("result").classList.remove("show"); $("reelWrap").classList.remove("show"); render();
   try {
     const before = ownedSet(data);
     const answer = await api("explore", { collectionId: Number(selectedCollectionId) });
     const r = find(answer);
-
-    if (!r) {
-      data = await api("load");
-      throw Error("Неожиданный ответ сервера: " + JSON.stringify(answer).slice(0, 300));
-    }
-
+    if (!r) { data = await api("load"); throw Error("Неожиданный ответ сервера: " + JSON.stringify(answer).slice(0, 300)); }
     data = await api("load");
-    const it = r.item;
-    const dup = r.duplicate ?? before.has(Number(it.id));
-    const gained = r.fragments_awarded ?? 0;
-
+    const it = r.item; const dup = r.duplicate ?? before.has(Number(it.id)); const gained = r.fragments_awarded ?? 0;
+    $("signalState").textContent = grade === "PERFECT" ? "СИНХРОНИЗИРОВАН" : "СИГНАЛ ЗАФИКСИРОВАН";
     await spinRoulette(it);
     $("resultSymbol").innerHTML = art(it, 130);
     $("resultRarity").textContent = RU[it.rarity] || it.rarity || "";
     $("resultRarity").className = "rarity " + (it.rarity || "");
     $("resultName").textContent = it.name || "Неизвестный объект";
-    $("resultText").textContent = dup
-      ? "Дубликат. Фрагменты: +" + gained
-      : "Новый предмет в коллекции!";
-
+    $("resultText").textContent = (dup ? "Повторное обнаружение. Фрагменты: +" + gained : "Новый объект добавлен в архив.") + " Оценка синхронизации: " + grade + ".";
     $("result").classList.add("show");
-    tg.HapticFeedback?.notificationOccurred("success");
-  } catch (e) {
-    status(e.message);
-    try { data = await api("load"); } catch (_) {}
-  }
-
-  busy = false;
-  render();
+    tg?.HapticFeedback?.notificationOccurred("success");
+  } catch (e) { status(e.message); try { data = await api("load"); } catch (_) {} }
+  busy = false; render();
 }
 
 async function claimBonus() {
@@ -425,6 +465,17 @@ document.addEventListener("click", e => {
   }
 });
 $("exploreBtn").addEventListener("click", explore);
+$("lockSignal").addEventListener("click", lockSignal);
+$("cancelSignal").addEventListener("click", closeSignalGame);
+$("expeditionList").addEventListener("click", e => {
+  const btn = e.target.closest("[data-expedition]"); if (!btn) return;
+  selectedCollectionId = Number(btn.dataset.expedition);
+  localStorage.setItem("babz_selected_collection", String(selectedCollectionId));
+  open = selectedCollectionId; render();
+  document.querySelector('[data-page="home"]').click();
+  status("Экспедиция выбрана. Сигнал готов к исследованию.");
+  tg?.HapticFeedback?.selectionChanged();
+});
 $("bonusBtn").addEventListener("click", claimBonus);
 $("items").addEventListener("click", e => {
   const btn = e.target.closest("[data-sell]");
