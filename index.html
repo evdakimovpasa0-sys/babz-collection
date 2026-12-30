@@ -58,6 +58,34 @@ body{padding-bottom:92px}
 @media(max-width:390px){.stats{grid-template-columns:repeat(2,1fr)}}
 
 
+/* babz. visual world / photographic collection cards */
+.collection{position:relative;overflow:hidden;min-height:104px;padding:0;gap:0;display:grid;grid-template-columns:112px minmax(0,1fr);background:#10141b}
+.collection-photo{position:relative;min-height:104px;background-size:cover;background-position:center}
+.collection-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a0d00,#10141b55)}
+.collection-info{padding:12px 10px 12px 12px}
+.collection-actions{padding:0 10px 12px 12px;grid-column:2;justify-content:space-between}
+.collection.selected{border-color:#d9ff5780}
+.expedition-art{height:168px;background-size:cover!important;background-position:center!important}
+.expedition-art:before{background:radial-gradient(circle,#d9ff5710,transparent 65%)}
+.expedition-glyph{display:none}
+.expedition-card{transition:transform .18s ease,border-color .18s ease}
+.expedition-card:active{transform:scale(.985)}
+.expedition-copy{background:linear-gradient(180deg,#12161e,#0d1016)}
+.photo-item{width:100%;height:104px;object-fit:cover;border-radius:10px;margin-bottom:9px;display:block;background:#202630}
+.item-photo-wrap{height:104px;margin:-12px -12px 10px;overflow:hidden;border-radius:14px 14px 9px 9px;background:linear-gradient(135deg,#26313e,#11151d)}
+.item-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.item-photo-fallback{height:104px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#35404e,#151a22 72%)}
+.expedition-detail-art{height:190px;margin:-20px -20px 16px;border-radius:22px 22px 0 0;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.expedition-detail-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10141b 0%,#10141b20 75%)}
+.expedition-detail-kicker{position:relative;z-index:1;padding:16px;color:#fff;font-size:9px;letter-spacing:2px;text-shadow:0 2px 8px #000}
+.expedition-detail-title{font-size:25px;letter-spacing:-.8px;margin:4px 0 8px}
+.expedition-detail-desc{color:#aab2bf;font-size:12px;line-height:1.55}
+.expedition-detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.expedition-detail-meta div{padding:11px;border:1px solid #303946;background:#111720;border-radius:11px}
+.expedition-detail-meta b{display:block;font-size:15px}.expedition-detail-meta small{color:#8792a1;font-size:9px;letter-spacing:1px}
+.detail-actions{display:grid;gap:8px;margin-top:16px}
+.detail-actions button{width:100%;padding:14px;border-radius:12px;font-weight:850}
+.detail-start{border:0;background:var(--accent);color:#11140a}.detail-close{border:1px solid #3a424e;background:#202630;color:#d5d9e0}
 /* EXPEDITION STATION / integrated gameplay layer */
 .expedition-grid{display:grid;gap:12px}.expedition-card{position:relative;overflow:hidden;text-align:left;border:1px solid #303642;border-radius:18px;padding:0;background:#12161e;color:var(--white);width:100%}.expedition-art{height:116px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,#394454 0,#1b2430 32%,#10141b 75%)}.expedition-art:before,.expedition-art:after{content:"";position:absolute;border:1px solid #b8d2ff30;border-radius:50%;width:145px;height:145px;transform:rotateX(68deg)}.expedition-art:after{width:205px;height:205px}.expedition-glyph{font-size:48px;color:#d9ff57;text-shadow:0 0 25px #d9ff5790;z-index:1}.expedition-copy{padding:14px}.expedition-copy b{font-size:14px;display:block}.expedition-copy p{font-size:11px;line-height:1.45;color:#9da5b3;margin:6px 0 10px}.expedition-foot{display:flex;align-items:center;justify-content:space-between;font-size:9px;color:#aab1bd;letter-spacing:1px}.expedition-tag{color:var(--accent);font-weight:800}.station-kicker{display:flex;justify-content:space-between;align-items:center;color:#8f98a6;font-size:9px;letter-spacing:1.7px;margin:0 0 8px}.station-line{height:1px;background:linear-gradient(90deg,#d9ff5780,transparent);margin:14px 0}.scan-panel{margin:14px 0 0;padding:12px;border:1px solid #303946;border-radius:14px;background:#0d1118;text-align:left}.scan-panel-top{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.5px;color:#98a2b0}.scan-meter{height:5px;background:#252d39;border-radius:9px;overflow:hidden;margin-top:10px}.scan-meter i{display:block;width:34%;height:100%;background:var(--accent);box-shadow:0 0 12px #d9ff57;animation:scan 2.4s ease-in-out infinite alternate}@keyframes scan{from{width:18%}to{width:92%}}.modal{display:none;position:fixed;inset:0;z-index:50;background:#05070beF;backdrop-filter:blur(14px);padding:20px;align-items:center;justify-content:center}.modal.show{display:flex}.modal-box{width:min(440px,100%);border:1px solid #3b4655;border-radius:22px;background:linear-gradient(155deg,#1a202b,#0d1016 72%);padding:20px;box-shadow:0 25px 90px #000b}.game-eyebrow{text-align:center;color:#9da8b7;font-size:9px;letter-spacing:2px}.game-title{text-align:center;font-size:23px;letter-spacing:-.7px;margin:8px 0}.game-desc{text-align:center;color:#9da5b3;font-size:12px;line-height:1.5;margin:0 0 20px}.frequency{height:94px;position:relative;border:1px solid #384250;border-radius:13px;background:repeating-linear-gradient(90deg,#151b24 0 18px,#1b222d 18px 19px);overflow:hidden}.frequency:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#d9ff5710 50%,transparent 52%)}.target-zone{position:absolute;left:40%;width:20%;top:0;bottom:0;background:#d9ff5718;border-left:1px solid #d9ff57;border-right:1px solid #d9ff57}.signal-dot{position:absolute;left:0;top:50%;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 14px #d9ff57,0 0 28px #d9ff57;transform:translate(-50%,-50%)}.frequency-labels{display:flex;justify-content:space-between;color:#697483;font-size:9px;margin:7px 2px 15px}.game-readout{text-align:center;color:var(--accent);font-size:11px;letter-spacing:1.5px;margin:10px 0 15px;min-height:16px}.game-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.game-actions button{border-radius:11px;padding:13px 8px;font-size:11px;font-weight:850}.lock-btn{border:0;background:var(--accent);color:#10130a}.cancel-btn{border:1px solid #3a424e;background:#202630;color:#d5d9e0}.result-grade{display:inline-block;margin-top:10px;padding:6px 9px;border-radius:7px;background:#d9ff5715;color:var(--accent);font-size:9px;letter-spacing:1.2px;font-weight:850}.result-detail{margin-top:10px!important}.collection-progress-note{font-size:10px;color:#929baa;margin-top:5px}.nav-inner{grid-template-columns:repeat(5,1fr)}.nav-btn{font-size:8px}
 
@@ -109,6 +137,7 @@ body{padding-bottom:92px}
 <button class="nav-btn" data-page="expeditions"><span class="nav-icon">⌖</span>Экспедиции</button>
 <button class="nav-btn" data-page="profile"><span class="nav-icon">◉</span>Профиль</button>
 </div></nav>
+<div class="modal" id="expeditionModal" aria-hidden="true"><div class="modal-box" id="expeditionDetail"></div></div>
 <div class="modal" id="signalModal" aria-hidden="true"><div class="modal-box"><div class="game-eyebrow">МИНИ-ИГРА / SIGNAL LOCK</div><h2 class="game-title">Поймай сигнал</h2><p class="game-desc">Останови маркер внутри светящейся зоны. Чем точнее синхронизация, тем выше оценка исследования.</p><div class="frequency"><div class="target-zone"></div><div class="signal-dot" id="signalDot"></div></div><div class="frequency-labels"><span>LOW</span><span>FREQUENCY</span><span>HIGH</span></div><div class="game-readout" id="gameReadout">МАРКЕР ДВИЖЕТСЯ — ЖДИ МОМЕНТ</div><div class="game-actions"><button class="lock-btn" id="lockSignal">ЗАФИКСИРОВАТЬ</button><button class="cancel-btn" id="cancelSignal">ОТМЕНА</button></div></div></div>
 <script>
 (() => {
@@ -123,6 +152,13 @@ const EXPEDITIONS = [
   {title:"Глубинный разлом",place:"ГЕОЛОГИЧЕСКИЙ СЕКТОР",desc:"Под поверхностью зафиксированы кристаллические структуры с необычным свечением.",glyph:"✧",tone:"#263b4a"},
   {title:"Зона биосигнала",place:"НЕИЗУЧЕННАЯ СРЕДА",desc:"Датчики фиксируют движение организмов, не внесённых ни в один каталог.",glyph:"◉",tone:"#2c4035"},
   {title:"Реликтовый комплекс",place:"СЕКТОР ВНЕ КАРТЫ",desc:"Следы неизвестной технологии и объекты, которые не должны существовать.",glyph:"⟡",tone:"#44352a"}
+];
+const EXPEDITION_PHOTOS = [
+  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85",
+  "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85"
 ];
 const RU = {COMMON:"ОБЫЧНЫЙ",UNCOMMON:"НЕОБЫЧНЫЙ",RARE:"РЕДКИЙ",EPIC:"ЭПИЧЕСКИЙ",LEGENDARY:"ЛЕГЕНДАРНЫЙ",SECRET:"СЕКРЕТНЫЙ"};
 // рисунки предметов: B объём, L светлые линии, D тёмные детали
@@ -164,9 +200,16 @@ const ART = [
 const HUE = {COMMON:["#e8edf5","#5b6475"],UNCOMMON:["#b9ffd2","#17804a"],RARE:["#bfe0ff","#1f5fc4"],EPIC:["#e4ccff","#6a2fc0"],LEGENDARY:["#fff1b8","#c07a00"],SECRET:["#ffc2d8","#c01860"]};
 document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute"><defs>' +
   Object.entries(HUE).map(([k, [a, b]]) => `<radialGradient id="g${k}" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join("") + "</defs></svg>");
+function itemPhoto(it) {
+  const raw = it?.image_url || it?.image || it?.imageUrl || it?.photo_url || it?.photo;
+  if (typeof raw !== "string") return "";
+  try { const u = new URL(raw, location.href); return /^https?:$/.test(u.protocol) ? u.href : ""; } catch (_) { return ""; }
+}
 function art(it, size, have = true) {
+  const photo = itemPhoto(it);
+  if (photo) return `<img src="${esc(photo)}" alt="${esc(it.name || "Объект")}" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:12px;display:block;margin:0 auto 8px;${have ? "" : "filter:brightness(.22)"}" loading="lazy">`;
   const [light] = HUE[it.rarity] || HUE.COMMON;
-  const body = (ART[it.id - 1] || C(50, 50, 30)).replace(/"B"/g, `"url(#g${it.rarity})"`).replace(/"L"/g, `"${light}"`).replace(/"D"/g, '"#10121a"');
+  const body = (ART[(Number(it.id) - 1) % ART.length] || C(50, 50, 30)).replace(/"B"/g, `"url(#g${it.rarity})"`).replace(/"L"/g, `"${light}"`).replace(/"D"/g, '"#10121a"');
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" style="display:block;margin:0 auto 8px;filter:${have ? `drop-shadow(0 0 9px ${light}88)` : "brightness(.22)"}">${body}</svg>`;
 }
 let data = null, busy = false, open = null, actionBusy = false;
@@ -232,7 +275,7 @@ function render() {
     const n = all.filter(x => owned.has(Number(x.id)) && (inventory.get(Number(x.id)) ?? 1) > 0).length;
     const pct = all.length ? Math.round(n / all.length * 100) : 0;
     const isSelected = id === Number(selectedCollectionId);
-    return `<div class="collection${isSelected ? " selected" : ""}" data-col="${id}" style="cursor:pointer"><div class="collection-icon">${ICONS[i] || "◈"}</div>
+    return `<div class="collection${isSelected ? " selected" : ""}" data-col="${id}" style="cursor:pointer"><div class="collection-photo" style="background-image:url('${EXPEDITION_PHOTOS[i % EXPEDITION_PHOTOS.length]}')"></div>
       <div class="collection-info"><b>${esc(collection.name)}</b><small>${n} / ${all.length} найдено</small><div class="bar"><i style="width:${pct}%"></i></div></div>
       <div class="collection-actions"><button class="choose-btn${isSelected ? " chosen" : ""}" data-select-col="${id}">${isSelected ? "ВЫБРАНА" : "ВЫБРАТЬ"}</button><span class="muted">${open === id ? "▲" : "▼"}</span></div></div>` +
       (open === id ? `<div class="items">${all.map(x => card(x, owned.has(Number(x.id)) && (inventory.get(Number(x.id)) ?? 1) > 0, inventory.get(Number(x.id)) ?? 0, false)).join("")}</div>` : "");
@@ -245,7 +288,7 @@ function render() {
     const n = all.filter(x => owned.has(Number(x.id)) && (inventory.get(Number(x.id)) ?? 1) > 0).length;
     const pct = all.length ? Math.round(n / all.length * 100) : 0;
     const chosen = Number(c.id) === Number(selectedCollectionId);
-    return `<button class="expedition-card" data-expedition="${Number(c.id)}"><div class="expedition-art" style="background:radial-gradient(circle at 50% 45%,${cfg.tone},#10141b 75%)"><span class="expedition-glyph">${cfg.glyph}</span></div><div class="expedition-copy"><div class="expedition-foot"><span>${cfg.place}</span><span class="expedition-tag">${chosen ? "ВЫБРАНО" : "ДОСТУПНА"}</span></div><b>${cfg.title}</b><p>${cfg.desc}</p><div class="expedition-foot"><span>АРХИВ: ${n}/${all.length}</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div></button>`;
+    return `<button class="expedition-card" data-expedition="${Number(c.id)}"><div class="expedition-art" style="background-image:linear-gradient(0deg,#10141b55,#10141b00),url('${EXPEDITION_PHOTOS[i % EXPEDITION_PHOTOS.length]}')"><span class="expedition-glyph">${cfg.glyph}</span></div><div class="expedition-copy"><div class="expedition-foot"><span>${cfg.place}</span><span class="expedition-tag">${chosen ? "АКТИВНАЯ" : "ДОСТУПНА"}</span></div><b>${cfg.title}</b><p>${cfg.desc}</p><div class="expedition-foot"><span>АРХИВ: ${n}/${all.length}</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="expedition-foot" style="margin-top:12px;color:var(--accent)"><span>ОТКРЫТЬ ЭКСПЕДИЦИЮ</span><span>↗</span></div></div></button>`;
   }).join("") || '<div class="empty">Экспедиции пока недоступны.</div>';
 
   const coins = Number(p.coins || 0);
@@ -467,13 +510,37 @@ document.addEventListener("click", e => {
 $("exploreBtn").addEventListener("click", explore);
 $("lockSignal").addEventListener("click", lockSignal);
 $("cancelSignal").addEventListener("click", closeSignalGame);
+function showExpedition(id) {
+  const collections = data?.collections || [], items = data?.items || [];
+  const collection = collections.find(c => Number(c.id) === Number(id));
+  if (!collection) return;
+  const index = collections.findIndex(c => Number(c.id) === Number(id));
+  const cfg = EXPEDITIONS[index] || {title:collection.name,place:"НЕИЗВЕСТНЫЙ СЕКТОР",desc:"Данные сектора пока отсутствуют."};
+  const owned = ownedSet(data), inv = inventoryMap(data);
+  const all = items.filter(x => Number(x.collection_id) === Number(id));
+  const found = all.filter(x => owned.has(Number(x.id)) && (inv.get(Number(x.id)) ?? 1) > 0).length;
+  const pct = all.length ? Math.round(found / all.length * 100) : 0;
+  const photo = EXPEDITION_PHOTOS[index % EXPEDITION_PHOTOS.length];
+  $("expeditionDetail").innerHTML = `<div class="expedition-detail-art" style="background-image:url('${photo}')"><div class="expedition-detail-kicker">FIELD OPERATION / ${String(index + 1).padStart(2,"0")}</div></div><div class="eyebrow">${cfg.place}</div><h2 class="expedition-detail-title">${esc(cfg.title)}</h2><p class="expedition-detail-desc">${esc(cfg.desc)} Здесь можно обнаружить объекты из коллекции «${esc(collection.name)}». Пройди настройку сигнала, чтобы начать поиск.</p><div class="expedition-detail-meta"><div><b>${all.length}</b><small>ОБЪЕКТОВ В СЕКТОРЕ</small></div><div><b>${found} / ${all.length}</b><small>УЖЕ ОБНАРУЖЕНО</small></div></div><div class="bar"><i style="width:${pct}%"></i></div><div class="detail-actions"><button class="detail-start" id="beginExpedition">НАЧАТЬ ЭКСПЕДИЦИЮ · 100 COINS</button><button class="detail-close" id="closeExpedition">НАЗАД К СЕКТОРАМ</button></div>`;
+  $("expeditionModal").classList.add("show");
+  $("expeditionModal").setAttribute("aria-hidden","false");
+  $("beginExpedition").addEventListener("click", () => {
+    selectedCollectionId = Number(id);
+    localStorage.setItem("babz_selected_collection", String(selectedCollectionId));
+    open = selectedCollectionId; render();
+    closeExpeditionDetail();
+    document.querySelector('[data-page="home"]').click();
+    openSignalGame();
+  });
+  $("closeExpedition").addEventListener("click", closeExpeditionDetail);
+}
+function closeExpeditionDetail() {
+  $("expeditionModal").classList.remove("show");
+  $("expeditionModal").setAttribute("aria-hidden","true");
+}
 $("expeditionList").addEventListener("click", e => {
   const btn = e.target.closest("[data-expedition]"); if (!btn) return;
-  selectedCollectionId = Number(btn.dataset.expedition);
-  localStorage.setItem("babz_selected_collection", String(selectedCollectionId));
-  open = selectedCollectionId; render();
-  document.querySelector('[data-page="home"]').click();
-  status("Экспедиция выбрана. Сигнал готов к исследованию.");
+  showExpedition(Number(btn.dataset.expedition));
   tg?.HapticFeedback?.selectionChanged();
 });
 $("bonusBtn").addEventListener("click", claimBonus);
